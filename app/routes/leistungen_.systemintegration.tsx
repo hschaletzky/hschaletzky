@@ -1,97 +1,104 @@
 import type { MetaFunction } from "react-router";
-import OfferPage from "~/components/site/offerPage";
-import Section from "~/components/site/section";
-import ClimbSteps from "~/components/site/climbSteps";
-import FeatureNumbers from "~/components/site/featureNumbers";
-import FeatureTable from "~/components/site/featureTable";
+import { calUrl } from "~/components/site/siteNav";
+import ArrowLink from "~/components/site/arrowLink";
+import { useContactLinks } from "~/components/site/contactTopic";
 import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
+import PlatformDiagram from "~/components/site/platformDiagram";
 import PricingSection from "~/components/site/pricingSection";
-import ProjectsSection from "~/components/site/projects";
-import Testimonials from "~/components/site/testimonials";
+import ReferenceProject from "~/components/site/referenceProject";
+import ServicePage, {
+  Situations,
+  SystemCards,
+} from "~/components/site/servicePage";
 import { langFromPath, localize, useLang } from "~/i18n";
 
-// offer page for system integration, linked from the cloud services list
+// service page for system integration, after the template of the start page:
+// the pain as a question, situations, what I connect, the blu platform with
+// before – what I did – what blu gets out of it (revenue, risk, cost),
+// price, FAQ
 const text = {
   de: {
     title: "Systemintegration: Xurrent, Intune & Microsoft | Hannes Schaletzky",
     description:
       "Ich verbinde ITSM, MDM und Microsoft-Umgebungen wie Xurrent, Intune und Entra ID, auch hinter der Firewall. Festpreis nach kostenlosem Erstgespräch.",
     hero: {
-      title: "Systemintegration,",
-      highlight: "Daten fließen von selbst.",
-      cta: "Erstgespräch vereinbaren",
-      text: "Ich verbinde ITSM, MDM und Microsoft-Umgebungen, damit Daten automatisch dort ankommen, wo sie gebraucht werden. Auch mit Systemen hinter der Firewall.",
+      heading: "Was kostet Sie eine fehlende Integration?",
+      intro:
+        "Meist mehr, als man denkt: Arbeitszeit, offene Zugänge und Aufträge, die Sie absagen müssen. Ich verbinde Ticketsystem, Geräteverwaltung und Benutzerkonten, damit ein Ticket genügt.",
+      cta: "Kostenloses Erstgespräch buchen",
+    },
+    situations: {
+      eyebrow: "Typische Lagen",
+      heading: "Kommt Ihnen das bekannt vor?",
+      items: [
+        "Ein Kunde fragt nach einer Anbindung an Intune, und Sie müssen passen.",
+        "Ein neuer Mitarbeiter wartet am ersten Tag auf Laptop und Postfach.",
+        "Am letzten Arbeitstag muss jemand an mehreren Stellen Zugänge sperren.",
+        "Vor dem Audit sucht Ihr Team, welche Geräte wirklich im Einsatz sind.",
+      ],
     },
     systemsEyebrow: "Was ich verbinde",
     systemsHeading: "Systeme, die ich kenne.",
     systems: [
       {
-        title: "ITSM",
-        text: "Xurrent (früher 4me) als zentrale Stelle für Tickets, Assets und Abläufe.",
+        title: "Ticketsystem",
+        products: ["Xurrent (früher 4me)"],
+        text: "Die zentrale Stelle: Ein Ticket startet den Ablauf, das Ergebnis steht danach im Ticket.",
       },
       {
-        title: "MDM",
-        text: "Intune, ACMP und Mobivisor: Geräte und ihr Zustand, automatisch abgeglichen.",
+        title: "Geräteverwaltung",
+        products: ["Intune", "ACMP", "MobiVisor"],
+        text: "Geräte landen automatisch und aktuell als Assets im Ticketsystem.",
       },
       {
-        title: "Identity & Microsoft",
-        text: "Entra ID und Exchange über Microsoft Graph: Benutzer, Gruppen und Postfächer, gesteuert aus Ihren Abläufen.",
+        title: "Microsoft 365",
+        products: ["Entra ID", "Exchange"],
+        text: "Konten, Gruppen und Postfächer entstehen, ändern sich oder werden gesperrt, per Ticket.",
       },
       {
-        title: "On-Prem",
-        text: "Systeme im Netzwerk Ihrer Kunden, sicher erreicht über einen Mid-Server und Queues.",
+        title: "Kundennetz",
+        products: ["Active Directory", "Datenbanken"],
+        text: "Hinter der Firewall, erreicht über einen Mid-Server, nur mit ausgehenden Verbindungen.",
       },
     ],
-    tasksEyebrow: "Mögliche Aufgaben",
-    tasksHeading: "Was dazugehören kann.",
-    tasksIntro:
-      "Was genau ich umsetze, vereinbaren wir gemeinsam. Typische Aufgaben sind:",
-    tasks: [
-      {
-        title: "Geräte als Assets",
-        text: "Geräte aus dem MDM landen automatisch und aktuell als Assets in der CMDB Ihres Ticketsystems.",
+    reference: {
+      eyebrow: "Referenzprojekt",
+      heading: "Eine Plattform für alle Xurrent-Integrationen.",
+      sub: "blu Systems GmbH · allein entwickelt, bis heute betreut",
+      labels: {
+        before: "Vorher",
+        did: "Was ich gemacht habe",
+        after: "Was blu davon hat",
       },
-      {
-        title: "On- und Offboarding per Ticket",
-        text: "Ein Ticket legt neue Mitarbeitende in Entra an, ändert ihre Gruppen oder sperrt beim Austritt den Zugang.",
-      },
-      {
-        title: "Postfächer einrichten",
-        text: "Postfächer und Berechtigungen in Exchange entstehen auf Knopfdruck statt von Hand.",
-      },
-      {
-        title: "Gruppen & Verteiler",
-        text: "Mitgliedschaften in Gruppen und Verteilerlisten werden per Ticket gepflegt.",
-      },
-      {
-        title: "Stammdaten pflegen",
-        text: "Eigenschaften wie Abteilung oder Vorgesetzter werden per Ticket geändert.",
-      },
-      {
-        title: "Adressen & Aliase",
-        text: "E-Mail-Adressen und Aliase werden per Ticket gesetzt oder entfernt.",
-      },
-    ],
-    stepsEyebrow: "Ablauf",
-    stepsHeading: "Vom Erstgespräch zur Übergabe.",
-    steps: [
-      {
-        title: "Erstgespräch",
-        text: "Wir klären Systeme, Schnittstellen und Datenflüsse.",
-      },
-      {
-        title: "Festpreis",
-        text: "Sie bekommen ein Angebot mit festem Preis für die Umsetzung.",
-      },
-      {
-        title: "Umsetzung",
-        text: "Ich baue die Integration wie vereinbart.",
-      },
-      {
-        title: "Übergabe",
-        text: "Mit Doku an Ihr Team, oder ich übernehme den Betrieb.",
-      },
-    ],
+      before:
+        "Ohne eigene Integrationen war blu auf teure externe Anbieter angewiesen und musste einzelne Projekte absagen.",
+      bullets: [
+        "8 Systeme an Xurrent angebunden, darunter Entra ID, Intune, Active Directory und ACMP",
+        "On- und Offboarding per Ticket, in der Cloud und im Kundennetz",
+        "Fehler landen als Rückmeldung direkt im Ticket in Xurrent",
+      ],
+      results: [
+        {
+          label: "Umsatz",
+          value: "12",
+          valueLabel: "Integrationen für 7 Kunden",
+          text: "Statt Projekte abzusagen, nimmt blu sie heute an.",
+        },
+        {
+          label: "Risiko",
+          value: "17",
+          valueLabel: "Schritte im On- und Offboarding",
+          text: "Beim Austritt sperrt ein Ticket die Zugänge, jedes Ergebnis steht im Ticket.",
+        },
+        {
+          label: "Kosten",
+          value: "0",
+          valueLabel: "Integrationen extern eingekauft",
+          text: "blu entwickelt sie heute selbst, auch solche, die es im Xurrent App Store nicht gab.",
+        },
+      ],
+      caseLink: "Praxisbeispiel lesen: Gerätebestand",
+    },
     pricingEyebrow: "Preis",
     pricingHeading: "Fester Preis nach dem kostenlosen Erstgespräch.",
     featuresLabel: "Enthalten",
@@ -106,7 +113,7 @@ const text = {
           "Übergabe an Ihr Team oder Betrieb durch mich",
           "Vertraulich, auf Wunsch mit NDA",
         ],
-        cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+        cta: { label: "Kostenloses Erstgespräch buchen", href: calUrl },
       },
     ],
     faqHeading: "Gut zu wissen.",
@@ -122,9 +129,14 @@ const text = {
           "Entweder Ihr Team nach einer Übergabe mit Doku, oder ich übernehme den Betrieb, auf Wunsch mit Rufbereitschaft.",
       },
       {
-        question: "Was kostet eine Integration?",
+        question: "Wie erreichen Sie Systeme hinter unserer Firewall?",
         answer:
-          "Das hängt von den Systemen und Abläufen ab. Nach einem kostenlosen Erstgespräch bekommen Sie einen festen Preis für die Umsetzung.",
+          "Über einen Mid-Server in Ihrem Netz. Er baut die Verbindung von innen nach außen auf, über HTTPS. Eingehende Verbindungen braucht es dafür nicht.",
+      },
+      {
+        question: "Was passiert, wenn eine Integration fehlschlägt?",
+        answer:
+          "Der Fehler landet als Rückmeldung im Ticket, Ihr Team sieht ihn dort sofort. Auf Wunsch kümmere ich mich im Betrieb darum.",
       },
     ],
     more: "Alle Leistungen im Überblick",
@@ -135,80 +147,83 @@ const text = {
     description:
       "I connect ITSM, MDM and Microsoft environments such as Xurrent, Intune and Entra ID, including behind the firewall. Fixed price after a free intro call.",
     hero: {
-      title: "System integration,",
-      highlight: "data flows by itself.",
-      cta: "Book an intro call",
-      text: "I connect ITSM, MDM and Microsoft environments so data arrives automatically where it's needed. Including systems behind the firewall.",
+      heading: "What does a missing integration cost you?",
+      intro:
+        "Usually more than you think: working time, access left open and orders you have to turn down. I connect ticketing, device management and user accounts so a ticket is all it takes.",
+      cta: "Book a free intro call",
+    },
+    situations: {
+      eyebrow: "Typical situations",
+      heading: "Does this sound familiar?",
+      items: [
+        "A customer asks for an Intune integration, and you have to pass.",
+        "A new hire waits for a laptop and a mailbox on day one.",
+        "On someone's last day, access has to be removed in several places.",
+        "Before the audit, your team hunts for the devices really in use.",
+      ],
     },
     systemsEyebrow: "What I connect",
     systemsHeading: "Systems I know.",
     systems: [
       {
-        title: "ITSM",
-        text: "Xurrent (formerly 4me) as the central place for tickets, assets and workflows.",
+        title: "Ticketing",
+        products: ["Xurrent (formerly 4me)"],
+        text: "The central place: a ticket starts the workflow, and the result ends up in the ticket.",
       },
       {
-        title: "MDM",
-        text: "Intune, ACMP and Mobivisor: devices and their state, synced automatically.",
+        title: "Device management",
+        products: ["Intune", "ACMP", "MobiVisor"],
+        text: "Devices show up automatically and up to date as assets in the ticketing system.",
       },
       {
-        title: "Identity & Microsoft",
-        text: "Entra ID and Exchange via Microsoft Graph: users, groups and mailboxes, driven by your workflows.",
+        title: "Microsoft 365",
+        products: ["Entra ID", "Exchange"],
+        text: "Accounts, groups and mailboxes are created, changed or blocked by ticket.",
       },
       {
-        title: "On-prem",
-        text: "Systems in your customers' networks, reached securely via a mid server and queues.",
+        title: "Customer network",
+        products: ["Active Directory", "Databases"],
+        text: "Behind the firewall, reached through a mid server, with outbound connections only.",
       },
     ],
-    tasksEyebrow: "Possible tasks",
-    tasksHeading: "What can be part of it.",
-    tasksIntro: "We agree together on what exactly I build. Typical tasks are:",
-    tasks: [
-      {
-        title: "Devices as assets",
-        text: "Devices from the MDM show up automatically and up to date as assets in your ticket system's CMDB.",
+    reference: {
+      eyebrow: "Reference project",
+      heading: "One platform for all Xurrent integrations.",
+      sub: "blu Systems GmbH · built single-handedly, still run by me",
+      labels: {
+        before: "Before",
+        did: "What I did",
+        after: "What blu gets out of it",
       },
-      {
-        title: "Onboarding and offboarding by ticket",
-        text: "A ticket creates new employees in Entra, changes their groups or blocks access when they leave.",
-      },
-      {
-        title: "Setting up mailboxes",
-        text: "Mailboxes and permissions in Exchange are created at the push of a button instead of by hand.",
-      },
-      {
-        title: "Groups & distribution lists",
-        text: "Memberships in groups and distribution lists are maintained by ticket.",
-      },
-      {
-        title: "Maintaining user data",
-        text: "Properties such as department or manager are changed by ticket.",
-      },
-      {
-        title: "Addresses & aliases",
-        text: "Email addresses and aliases are set or removed by ticket.",
-      },
-    ],
-    stepsEyebrow: "Process",
-    stepsHeading: "From intro call to handover.",
-    steps: [
-      {
-        title: "Intro call",
-        text: "We clarify systems, interfaces and data flows.",
-      },
-      {
-        title: "Fixed price",
-        text: "You get an offer with a fixed price for the implementation.",
-      },
-      {
-        title: "Build",
-        text: "I build the integration as agreed.",
-      },
-      {
-        title: "Handover",
-        text: "With docs to your team, or I take over operations.",
-      },
-    ],
+      before:
+        "Without integrations of its own, blu depended on expensive external providers and had to turn some projects down.",
+      bullets: [
+        "8 systems connected to Xurrent, including Entra ID, Intune, Active Directory and ACMP",
+        "On- and offboarding by ticket, in the cloud and in the customer network",
+        "Errors come back as feedback right in the Xurrent ticket",
+      ],
+      results: [
+        {
+          label: "Revenue",
+          value: "12",
+          valueLabel: "integrations for 7 customers",
+          text: "Instead of turning projects down, blu now takes them on.",
+        },
+        {
+          label: "Risk",
+          value: "17",
+          valueLabel: "automated steps in on- and offboarding",
+          text: "When someone leaves, a ticket removes their access, every result is in the ticket.",
+        },
+        {
+          label: "Cost",
+          value: "0",
+          valueLabel: "integrations bought in from outside",
+          text: "blu builds them itself today, including ones the Xurrent App Store didn't have.",
+        },
+      ],
+      caseLink: "Read the case study: device inventory",
+    },
     pricingEyebrow: "Price",
     pricingHeading: "A fixed price after the free intro call.",
     featuresLabel: "Included",
@@ -223,7 +238,7 @@ const text = {
           "Handover to your team or operations by me",
           "Confidential, with an NDA if you like",
         ],
-        cta: { label: "Book an intro call", href: "/kontakt" },
+        cta: { label: "Book a free intro call", href: calUrl },
       },
     ],
     faqHeading: "Good to know.",
@@ -239,9 +254,14 @@ const text = {
           "Either your team after a handover with docs, or I take over operations, with on-call support if you need it.",
       },
       {
-        question: "What does an integration cost?",
+        question: "How do you reach systems behind our firewall?",
         answer:
-          "That depends on the systems and workflows. After a free intro call you get a fixed price for the implementation.",
+          "Through a mid server in your network. It opens the connection from the inside out, over HTTPS. No inbound connections are needed for this.",
+      },
+      {
+        question: "What happens when an integration fails?",
+        answer:
+          "The error comes back as feedback in the ticket, so your team sees it right away. If you like, I take care of it as part of operations.",
       },
     ],
     more: "All services at a glance",
@@ -271,66 +291,58 @@ export const meta: MetaFunction = ({ location }) => {
 export default function Systemintegration() {
   const lang = useLang();
   const t = text[lang];
+  const ref = t.reference;
+  const links = useContactLinks();
 
   return (
-    <OfferPage hero={t.hero} faq={{ heading: t.faqHeading, faqs: t.faqs }}>
-      {/* systems */}
-      <Section
+    <ServicePage
+      hero={{
+        heading: t.hero.heading,
+        intro: t.hero.intro,
+        cta: { label: t.hero.cta, href: links.cal },
+      }}
+      faq={{ heading: t.faqHeading, faqs: t.faqs }}
+    >
+      <Situations
+        eyebrow={t.situations.eyebrow}
+        heading={t.situations.heading}
+        items={t.situations.items}
+      />
+
+      <SystemCards
         eyebrow={t.systemsEyebrow}
         heading={t.systemsHeading}
-        className="bg-band"
-      >
-        <FeatureTable items={t.systems} />
-      </Section>
-
-      {/* typical tasks */}
-      <Section
-        eyebrow={t.tasksEyebrow}
-        heading={t.tasksHeading}
-        intro={t.tasksIntro}
-      >
-        <FeatureNumbers items={t.tasks} />
-      </Section>
-
-      {/* proof: the platform this is all based on */}
-      <ProjectsSection
-        ids={["platform", "bridge"]}
-        className="bg-band"
-        // the practice example behind the platform card
-        links={(id) =>
-          id === "platform" ? (
-            <a
-              href={localize("/leistungen/praxis/geraetebestand", lang)}
-              className="rounded-full border border-accent/40 px-3 py-1 text-sm font-semibold text-accent-text hover:-translate-y-0.5 hover:border-accent hover:text-accent-text-hover"
-            >
-              {lang === "de"
-                ? "Praxisbeispiel: Gerätebestand →"
-                : "Case study: device inventory →"}
-            </a>
-          ) : null
-        }
+        items={t.systems}
       />
-      <Testimonials only="Tien Hào Vu" />
 
-      {/* process */}
-      <Section
-        eyebrow={t.stepsEyebrow}
-        heading={t.stepsHeading}
-        className="bg-surface"
+      <ReferenceProject
+        eyebrow={ref.eyebrow}
+        heading={ref.heading}
+        sub={ref.sub}
+        diagram={<PlatformDiagram />}
+        labels={ref.labels}
+        before={ref.before}
+        bullets={ref.bullets}
+        results={ref.results}
+        quoteName="Tien Hào Vu"
+        className=""
       >
-        <ClimbSteps steps={t.steps} />
-      </Section>
+        <ArrowLink href={localize("/leistungen/praxis/geraetebestand", lang)}>
+          {ref.caseLink}
+        </ArrowLink>
+      </ReferenceProject>
 
       <PricingSection
         eyebrow={t.pricingEyebrow}
         heading={t.pricingHeading}
         packages={t.packages}
         featuresLabel={t.featuresLabel}
+        className="bg-band"
         more={{
           label: t.more,
           href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
-    </OfferPage>
+    </ServicePage>
   );
 }

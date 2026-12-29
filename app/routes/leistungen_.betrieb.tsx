@@ -1,85 +1,127 @@
 import type { MetaFunction } from "react-router";
-import OfferPage from "~/components/site/offerPage";
-import Section from "~/components/site/section";
+import { calUrl } from "~/components/site/siteNav";
 import ClimbSteps from "~/components/site/climbSteps";
-import FeatureStrokes from "~/components/site/featureStrokes";
-import FeatureTable from "~/components/site/featureTable";
+import { useContactLinks } from "~/components/site/contactTopic";
 import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
-import ProjectsSection from "~/components/site/projects";
-import Testimonials from "~/components/site/testimonials";
+import ReferenceProject from "~/components/site/referenceProject";
+import Section from "~/components/site/section";
+import ServicePage, {
+  Situations,
+  SystemCards,
+} from "~/components/site/servicePage";
 import { langFromPath, localize, useLang } from "~/i18n";
 
-// offer page for operations and on-call, linked from the cloud services list
+// service page for operations and on-call, after the template of the start
+// page: the pain as a question, situations, possible tasks, a real incident
+// at blu as reference, process (taking over a system needs a handover),
+// price, FAQ
 const text = {
   de: {
     title: "Betrieb & Rufbereitschaft für Cloud-Systeme | Hannes Schaletzky",
     description:
       "Ich betreue Ihr Cloud-System im laufenden Betrieb, auch wenn es jemand anderes gebaut hat. Monitoring, Updates und Hilfe bei Störungen, als Monatspauschale.",
     hero: {
-      title: "Betrieb & Rufbereitschaft,",
-      highlight: "damit es läuft.",
-      cta: "Erstgespräch vereinbaren",
-      text: "Ich behalte Ihr System im Blick und kümmere mich, wenn etwas hakt. Auf Wunsch auch nachts und am Wochenende.",
+      heading: "Wer kümmert sich, wenn Ihr System nachts ausfällt?",
+      intro:
+        "Ich behalte Ihr System im Blick, halte es aktuell und helfe, wenn etwas hakt. Auch wenn jemand anderes es gebaut hat. Die blu-Plattform betreue ich seit 2024.",
+      cta: "Kostenloses Erstgespräch buchen",
     },
-    whatEyebrow: "Was ich betreue",
-    whatHeading: "Egal, wer es gebaut hat.",
-    what: [
-      {
-        title: "Selbst gebaut",
-        text: "Was ich für Sie gebaut habe, betreue ich auf Wunsch auch danach weiter.",
+    situations: {
+      eyebrow: "Typische Lagen",
+      heading: "Kommt Ihnen das bekannt vor?",
+      items: [
+        "Wer das System gebaut hat, ist nicht mehr da.",
+        "Von einem Ausfall erfahren wir erst, wenn sich ein Kunde meldet.",
+        "Updates schieben wir seit Monaten vor uns her.",
+        "Wenn unser einziger Admin im Urlaub ist, hoffen wir, dass nichts passiert.",
+      ],
+    },
+    tasks: {
+      eyebrow: "Mögliche Aufgaben",
+      heading: "Was dazugehören kann.",
+      intro: "Was genau dazugehört, legen wir gemeinsam im Erstgespräch fest.",
+      items: [
+        {
+          title: "Monitoring",
+          products: ["Grafana", "CloudWatch", "Alarme"],
+          text: "Ihr System wird überwacht, damit Probleme früh auffallen.",
+        },
+        {
+          title: "Rufbereitschaft",
+          products: ["Opsgenie", "nachts", "Wochenende"],
+          text: "Auf Wunsch auch außerhalb der Bürozeiten erreichbar.",
+        },
+        {
+          title: "Störungen",
+          products: ["Ursache", "Postmortem"],
+          text: "Ich behebe die Ursache und halte fest, was wir daraus lernen.",
+        },
+        {
+          title: "Updates",
+          products: ["Betriebssystem", "Abhängigkeiten"],
+          text: "Ihr System bleibt aktuell, bekannte Lücken werden geschlossen.",
+        },
+        {
+          title: "Backups",
+          products: ["Prüfung", "Wiederherstellung"],
+          text: "Ich prüfe, ob Backups laufen und sich einspielen lassen.",
+        },
+        {
+          title: "Kosten",
+          products: ["Cloud-Rechnung"],
+          text: "Ich beobachte die laufenden Kosten und melde Auffälligkeiten.",
+        },
+        {
+          title: "Anpassungen",
+          products: ["kleine Änderungen"],
+          text: "Kleinere Änderungen und Erweiterungen im laufenden Betrieb.",
+        },
+        {
+          title: "Doku",
+          products: ["Zugänge", "Abläufe"],
+          text: "Änderungen werden dokumentiert und bleiben nachvollziehbar.",
+        },
+      ],
+    },
+    reference: {
+      eyebrow: "Referenzprojekt",
+      heading: "Eine Störung beim Kunden, früh erkannt.",
+      sub: "blu Systems GmbH · Betrieb der Integrationsplattform seit 2024",
+      labels: {
+        before: "Was passiert ist",
+        did: "Was ich gemacht habe",
+        after: "Ergebnis",
       },
-      {
-        title: "Von anderen gebaut",
-        text: "Ich arbeite mich in bestehende Systeme ein, auch wenn sie jemand anderes gebaut hat.",
-      },
-      {
-        title: "Betreuer weg",
-        text: "Der Entwickler oder Dienstleister ist nicht mehr da, und jemand muss sich kümmern.",
-      },
-      {
-        title: "Unterstützung fürs Team",
-        text: "Ich unterstütze Ihr eigenes Team, etwa als Vertretung oder in der Rufbereitschaft.",
-      },
-    ],
-    tasksEyebrow: "Mögliche Aufgaben",
-    tasksHeading: "Was dazugehören kann.",
-    tasksIntro:
-      "Was genau dazugehört, vereinbaren wir gemeinsam. Mögliche Aufgaben sind:",
-    tasks: [
-      {
-        title: "Monitoring & Alarme",
-        text: "Ihr System wird überwacht, damit Probleme früh auffallen.",
-      },
-      {
-        title: "Updates & Patches",
-        text: "Betriebssystem, Abhängigkeiten und Dienste bleiben aktuell.",
-      },
-      {
-        title: "Störungen beheben",
-        text: "Wenn etwas hakt, kümmere ich mich um die Ursache.",
-      },
-      {
-        title: "Rufbereitschaft",
-        text: "Auf Wunsch auch nachts und am Wochenende erreichbar.",
-      },
-      {
-        title: "Backups im Blick",
-        text: "Ich prüfe, ob Backups laufen und sich einspielen lassen.",
-      },
-      {
-        title: "Kleine Anpassungen",
-        text: "Kleinere Änderungen und Erweiterungen im laufenden Betrieb.",
-      },
-      {
-        title: "Kosten im Blick",
-        text: "Ich beobachte die laufenden Cloud-Kosten und melde Auffälligkeiten.",
-      },
-      {
-        title: "Doku aktuell halten",
-        text: "Änderungen werden dokumentiert und bleiben nachvollziehbar.",
-      },
-    ],
+      before:
+        "Bei einem Kunden startete sich eine Integration immer wieder selbst neu. Der Grund: Schrieb sie nach einem Lauf ihren Status zurück ins Ticket, wertete Xurrent das als Änderung und startete sie erneut.",
+      bullets: [
+        "Eigene Alarmregel auf die Startfrequenz, die nach fünf Durchläufen anschlug",
+        "Ursache gefunden: Das eigene Zurückschreiben löste den nächsten Start aus",
+        "Sperre in der Engine eingebaut, die eigene Schreibvorgänge erkennt",
+        "Logs und Monitoring an einer Stelle, in Grafana Cloud",
+      ],
+      results: [
+        {
+          label: "Erkannt",
+          value: "5",
+          valueLabel: "Starts in 15 Minuten",
+          text: "Ab dann schlägt der Alarm an. So fiel die Schleife nach fünf Durchläufen auf.",
+        },
+        {
+          label: "Behoben",
+          value: "90",
+          valueLabel: "Sekunden Sperre",
+          text: "Hat eine Integration gerade selbst ins Ticket geschrieben, startet sie danach nicht erneut.",
+        },
+        {
+          label: "Betrieb",
+          value: "12",
+          valueLabel: "Integrationen für 7 Kunden",
+          text: "Seit 2024 im Betrieb und von mir betreut.",
+        },
+      ],
+    },
     stepsEyebrow: "Ablauf",
     stepsHeading: "Vom Erstgespräch zum laufenden Betrieb.",
     steps: [
@@ -115,7 +157,7 @@ const text = {
           "Rufbereitschaft auf Wunsch",
           "Vertraulich, auf Wunsch mit NDA",
         ],
-        cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+        cta: { label: "Kostenloses Erstgespräch buchen", href: calUrl },
       },
     ],
     faqHeading: "Gut zu wissen.",
@@ -147,69 +189,106 @@ const text = {
     description:
       "I look after your cloud system in production, even if someone else built it. Monitoring, updates and help with incidents, for a monthly fee.",
     hero: {
-      title: "Operations & on-call,",
-      highlight: "so it keeps running.",
-      cta: "Book an intro call",
-      text: "I keep an eye on your system and take care of it when something gets stuck. At night and on weekends too, if you like.",
+      heading: "Who takes care of it when your system fails at night?",
+      intro:
+        "I keep an eye on your system, keep it up to date and help when something goes wrong. Even if someone else built it. I have been running the blu platform since 2024.",
+      cta: "Book a free intro call",
     },
-    whatEyebrow: "What I look after",
-    whatHeading: "No matter who built it.",
-    what: [
-      {
-        title: "Built by me",
-        text: "What I built for you, I can keep looking after afterwards.",
+    situations: {
+      eyebrow: "Typical situations",
+      heading: "Does this sound familiar?",
+      items: [
+        "Whoever built the system is no longer around.",
+        "We only hear about an outage when a customer gets in touch.",
+        "We've been putting off updates for months.",
+        "When our only admin is on holiday, we hope nothing happens.",
+      ],
+    },
+    tasks: {
+      eyebrow: "Possible tasks",
+      heading: "What can be part of it.",
+      intro: "We decide together in the intro call what exactly is included.",
+      items: [
+        {
+          title: "Monitoring",
+          products: ["Grafana", "CloudWatch", "Alerts"],
+          text: "Your system is monitored so problems show up early.",
+        },
+        {
+          title: "On-call",
+          products: ["Opsgenie", "nights", "weekends"],
+          text: "Reachable outside office hours if you need it.",
+        },
+        {
+          title: "Incidents",
+          products: ["Root cause", "Postmortem"],
+          text: "I fix the cause and write down what we learn from it.",
+        },
+        {
+          title: "Updates",
+          products: ["Operating system", "Dependencies"],
+          text: "Your system stays up to date, known gaps get closed.",
+        },
+        {
+          title: "Backups",
+          products: ["Checks", "Restore"],
+          text: "I check that backups run and can be restored.",
+        },
+        {
+          title: "Costs",
+          products: ["Cloud bill"],
+          text: "I keep an eye on running costs and flag anything unusual.",
+        },
+        {
+          title: "Changes",
+          products: ["Small changes"],
+          text: "Smaller changes and extensions while the system runs.",
+        },
+        {
+          title: "Docs",
+          products: ["Access", "Procedures"],
+          text: "Changes are documented and stay traceable.",
+        },
+      ],
+    },
+    reference: {
+      eyebrow: "Reference project",
+      heading: "An incident at a customer, caught early.",
+      sub: "blu Systems GmbH · running the integration platform since 2024",
+      labels: {
+        before: "What happened",
+        did: "What I did",
+        after: "Result",
       },
-      {
-        title: "Built by others",
-        text: "I get to know existing systems, even if someone else built them.",
-      },
-      {
-        title: "Maintainer gone",
-        text: "The developer or service provider is no longer around, and someone has to take care of it.",
-      },
-      {
-        title: "Support for your team",
-        text: "I support your own team, for example as a stand-in or on call.",
-      },
-    ],
-    tasksEyebrow: "Possible tasks",
-    tasksHeading: "What can be part of it.",
-    tasksIntro:
-      "We agree together on what exactly is included. Possible tasks are:",
-    tasks: [
-      {
-        title: "Monitoring & alerts",
-        text: "Your system is monitored, so problems show up early.",
-      },
-      {
-        title: "Updates & patches",
-        text: "Operating system, dependencies and services stay up to date.",
-      },
-      {
-        title: "Fixing incidents",
-        text: "When something gets stuck, I look into the cause.",
-      },
-      {
-        title: "On-call",
-        text: "Reachable at night and on weekends too, if you like.",
-      },
-      {
-        title: "Backups in view",
-        text: "I check that backups run and can be restored.",
-      },
-      {
-        title: "Small changes",
-        text: "Smaller changes and extensions during operations.",
-      },
-      {
-        title: "Costs in view",
-        text: "I watch the running cloud costs and report anything unusual.",
-      },
-      {
-        title: "Keeping docs current",
-        text: "Changes are documented and stay traceable.",
-      },
-    ],
+      before:
+        "At one customer, an integration kept restarting itself. The reason: when it wrote its status back to the ticket after a run, Xurrent treated that as a change and started it again.",
+      bullets: [
+        "My own alert rule on the start frequency, which fired after five runs",
+        "Found the cause: its own write-back triggered the next start",
+        "Built a gate into the engine that recognises its own writes",
+        "Logs and monitoring in one place, in Grafana Cloud",
+      ],
+      results: [
+        {
+          label: "Caught",
+          value: "5",
+          valueLabel: "starts in 15 minutes",
+          text: "From there the alert fires. That's how the loop showed up after five runs.",
+        },
+        {
+          label: "Fixed",
+          value: "90",
+          valueLabel: "seconds gate",
+          text: "If an integration has just written to the ticket itself, it doesn't start again.",
+        },
+        {
+          label: "Operations",
+          value: "12",
+          valueLabel: "integrations for 7 customers",
+          text: "Running since 2024 and looked after by me.",
+        },
+      ],
+    },
     stepsEyebrow: "Process",
     stepsHeading: "From intro call to running operations.",
     steps: [
@@ -244,7 +323,7 @@ const text = {
           "On-call if you like",
           "Confidential, with an NDA if you like",
         ],
-        cta: { label: "Book an intro call", href: "/kontakt" },
+        cta: { label: "Book a free intro call", href: calUrl },
       },
     ],
     faqHeading: "Good to know.",
@@ -297,38 +376,51 @@ export const meta: MetaFunction = ({ location }) => {
 export default function Betrieb() {
   const lang = useLang();
   const t = text[lang];
+  const ref = t.reference;
+  const links = useContactLinks();
 
   return (
-    <OfferPage hero={t.hero} faq={{ heading: t.faqHeading, faqs: t.faqs }}>
-      {/* what I look after */}
-      <Section
-        eyebrow={t.whatEyebrow}
-        heading={t.whatHeading}
-        className="bg-band"
-      >
-        <FeatureTable items={t.what} />
-      </Section>
+    <ServicePage
+      hero={{
+        heading: t.hero.heading,
+        intro: t.hero.intro,
+        cta: { label: t.hero.cta, href: links.cal },
+      }}
+      faq={{ heading: t.faqHeading, faqs: t.faqs }}
+      faqOnBand
+    >
+      <Situations
+        eyebrow={t.situations.eyebrow}
+        heading={t.situations.heading}
+        items={t.situations.items}
+      />
 
-      {/* possible tasks, agreed together */}
-      <Section
-        eyebrow={t.tasksEyebrow}
-        heading={t.tasksHeading}
-        intro={t.tasksIntro}
-      >
-        <FeatureStrokes items={t.tasks} columns={4} />
-      </Section>
+      <SystemCards
+        eyebrow={t.tasks.eyebrow}
+        heading={t.tasks.heading}
+        intro={t.tasks.intro}
+        items={t.tasks.items}
+      />
 
-      {/* proof: the integration platform I still look after */}
-      <ProjectsSection ids={["platform", "bridge"]} className="bg-band" />
-      <Testimonials only="Tien Hào Vu" />
+      <ReferenceProject
+        eyebrow={ref.eyebrow}
+        heading={ref.heading}
+        sub={ref.sub}
+        labels={ref.labels}
+        before={ref.before}
+        bullets={ref.bullets}
+        results={ref.results}
+        quoteName="Tien Hào Vu"
+        className=""
+      />
 
       {/* process */}
       <Section
         eyebrow={t.stepsEyebrow}
         heading={t.stepsHeading}
-        className="bg-surface"
+        className="bg-band"
       >
-        <ClimbSteps steps={t.steps} />
+        <ClimbSteps steps={t.steps} hillClass="fill-surface" />
       </Section>
 
       <PricingSection
@@ -341,6 +433,6 @@ export default function Betrieb() {
           href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
-    </OfferPage>
+    </ServicePage>
   );
 }

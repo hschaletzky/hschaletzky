@@ -1,8 +1,5 @@
 import type { MetaFunction } from "react-router";
-import type { ReactNode } from "react";
 import ArrowLink from "~/components/site/arrowLink";
-import { DiagramSvg, diagrams } from "~/components/site/architecture";
-import { primaryButton } from "~/components/site/buttons";
 import ContactBox from "~/components/site/contactBox";
 import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
@@ -10,8 +7,10 @@ import { businessJsonLd, pageMeta } from "~/components/site/pageMeta";
 import Section from "~/components/site/section";
 import WaysOfWorking from "~/components/site/waysOfWorking";
 import { CardLink, Label, liftCard } from "~/components/site/cards";
-import { calUrl, phone } from "~/components/site/siteNav";
-import { testimonials } from "~/components/site/testimonials";
+import MountainHero from "~/components/site/mountainHero";
+import PlatformDiagram from "~/components/site/platformDiagram";
+import ReferenceProject, { B } from "~/components/site/referenceProject";
+import { calUrl } from "~/components/site/siteNav";
 import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 
 // index: the pain in the hero, facts below the mountains, the situations
@@ -20,17 +19,12 @@ import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 
 export const loader = langLoader;
 
-// a number or short fact inside running text
-const B = ({ children }: { children: ReactNode }) => (
-  <strong className="font-semibold text-heading">{children}</strong>
-);
-
 const text = {
   de: {
     title: "Hannes Schaletzky | Cloud & Integrationen",
-    heading: "Pflegen Sie dieselben Daten in mehreren Systemen?",
+    heading: "Pflegen Sie dieselben Daten an mehreren Stellen?",
     intro:
-      "Ich verbinde unter anderem Ticketsystem, Geräteverwaltung und Microsoft 365, damit Sie Daten nur noch an einer Stelle pflegen. Bei blu betreue ich so heute 12\u00a0Integrationen für 7\u00a0Kunden.",
+      "Ich verbinde Ihre Systeme, zum Beispiel Ticketsystem, Geräteverwaltung und Microsoft\u00a0365. Sie legen fest, wo welche Daten führend sind. Alles andere gleicht sich automatisch ab, in der Cloud wie im eigenen Netz. Bei blu betreue ich so heute 12\u00a0Integrationen für 7\u00a0Kunden.",
     description:
       "Software Engineer aus Berlin, im DACH-Raum remote oder vor Ort: Integrationen für Xurrent, Microsoft 365 und Geräteverwaltung, Cloud auf AWS, gebaut und betrieben.",
     cta: "Kostenloses Erstgespräch buchen",
@@ -101,7 +95,7 @@ const text = {
         "Ohne eigene Integrationen war blu auf teure externe Anbieter angewiesen und musste einzelne Projekte absagen.",
       bullets: [
         "Plattform, die jeden Kunden in einer eigenen, getrennten Umgebung ausführt",
-        "8 Systeme an Xurrent angebunden, u. a. Entra ID, Intune, Active Directory und ACMP",
+        "8 Systeme an Xurrent angebunden, darunter Entra ID, Intune, Active Directory und ACMP",
         "On- und Offboarding per Ticket, in der Cloud und im Kundennetz, aus 17 Schritten",
         "Fehler landen als Rückmeldung direkt im Ticket in Xurrent und lösen dort Abläufe aus",
       ],
@@ -113,20 +107,6 @@ const text = {
           Tests.
         </>
       ),
-      flow: {
-        xurrent: ["Xurrent", "Ticket beim Kunden"],
-        starts: "startet",
-        platformFrame: "Plattform, Hetzner und AWS Frankfurt",
-        integration: [
-          "Integration",
-          "ein Docker-Task je Lauf, Secrets je Mandant",
-        ],
-        cloudFrame: "Microsoft Cloud",
-        cloud: ["Entra ID", "Exchange Online"],
-        netFrame: "Kundennetz",
-        net: ["Mid-Server", "AD, Datenbanken, nur ausgehendes HTTPS"],
-        back: "Das Ergebnis geht zurück ins Ticket.",
-      },
     },
     more: {
       eyebrow: "Weitere Projekte",
@@ -164,8 +144,7 @@ const text = {
             <>
               Im Backend-Team habe ich die Anbindung an die eID-Infrastruktur
               mitgebaut, mit Rufbereitschaft im Betrieb. Im Pilot liefen über{" "}
-              <B>30.000</B> Identifizierungen, unter anderem in der
-              Grundsteuererklärung.
+              <B>30.000</B> Identifizierungen, etwa in der Grundsteuererklärung.
             </>
           ),
           link: "Code auf GitHub ansehen",
@@ -176,9 +155,9 @@ const text = {
   },
   en: {
     title: "Hannes Schaletzky | Freelance Software Engineer",
-    heading: "Maintaining the same data in several systems?",
+    heading: "Maintaining the same data in several places?",
     intro:
-      "I connect your ticketing system, device management, Microsoft 365 and more, so you only keep data in one place. At blu, I run 12\u00a0integrations for 7\u00a0customers this way today.",
+      "I connect your systems, for example ticketing, device management and Microsoft\u00a0365. You decide where which data leads. Everything else syncs automatically, in the cloud and in your own network. At blu, I run 12\u00a0integrations for 7\u00a0customers this way today.",
     description:
       "Software engineer from Berlin, remote or on-site in the DACH region: integrations for Xurrent, Microsoft 365 and device management, cloud on AWS, built and run.",
     cta: "Book a free intro call",
@@ -261,20 +240,6 @@ const text = {
           <B>7</B> end customers, backed by <B>1,595</B> automated tests.
         </>
       ),
-      flow: {
-        xurrent: ["Xurrent", "ticket at the customer"],
-        starts: "starts",
-        platformFrame: "Platform, Hetzner and AWS Frankfurt",
-        integration: [
-          "Integration",
-          "one Docker task per run, secrets per tenant",
-        ],
-        cloudFrame: "Microsoft cloud",
-        cloud: ["Entra ID", "Exchange Online"],
-        netFrame: "Customer network",
-        net: ["Mid server", "AD, databases, outbound HTTPS only"],
-        back: "The result goes back to the ticket.",
-      },
     },
     more: {
       eyebrow: "More projects",
@@ -312,7 +277,7 @@ const text = {
             <>
               In the backend team I helped build the connection to the eID
               infrastructure, with on-call duty in production. The pilot saw
-              more than <B>30,000</B> identifications, among them in the
+              more than <B>30,000</B> identifications, for example in the
               property tax return.
             </>
           ),
@@ -337,157 +302,22 @@ export const meta: MetaFunction = ({ params }) => {
   ];
 };
 
-// a box of the phone version of the architecture
-function FlowBox({
-  lines,
-  highlight,
-}: {
-  lines: string[];
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-xl bg-page px-3.5 py-3 text-center ${highlight ? "border-2 border-accent" : "border border-line/20"}`}
-    >
-      <p className="font-semibold text-heading">{lines[0]}</p>
-      <p className="mt-0.5 text-[13px] leading-snug text-ink-muted">
-        {lines[1]}
-      </p>
-    </div>
-  );
-}
-
-function FlowFrame({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="rounded-2xl border border-dashed border-line/20 p-2.5">
-      <p className="mb-2 text-xs text-ink-muted">{label}</p>
-      {children}
-    </div>
-  );
-}
-
-function FlowArrow({ label }: { label?: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 py-1.5 text-[13px] text-ink-muted">
-      <svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true">
-        <path
-          d="M6 0 V15 M1 10 L6 16 L11 10"
-          className="stroke-ink-muted"
-          strokeWidth="1.5"
-          fill="none"
-        />
-      </svg>
-      {label}
-    </div>
-  );
-}
-
 export default function Index() {
   const lang = useLang();
   const t = text[lang];
   const ref = t.reference;
-  const quote = testimonials.find((x) => x.name === "Tien Hào Vu")!;
 
   return (
     <div className="min-h-screen">
       <Header />
 
       <main>
-        {/* hero: at least one screen high (minus the header), text, buttons
-            and photo centred above the mountains, which close the screen; the
-            facts only come after scrolling, on the same colour */}
-        <section className="relative -mb-px flex min-h-[calc(100svh-77px)] flex-col justify-center overflow-hidden md:min-h-[calc(100svh-69px)]">
-          <div className="relative mx-auto flex w-full max-w-6xl flex-col-reverse items-start gap-7 px-4 pb-40 pt-8 sm:px-6 md:flex-row md:items-center md:gap-16 md:pb-[220px] md:pt-12">
-            <div className="min-w-0 flex-1">
-              {/* one weight, at most two lines */}
-              <h1 className="max-w-[17em] text-balance text-[36px] font-semibold leading-[1.15] tracking-[-0.01em] text-heading sm:text-5xl sm:leading-[1.15]">
-                {t.heading}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-                {t.intro}
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
-                <a
-                  href={calUrl}
-                  className={`${primaryButton} inline-flex min-h-13 w-full items-center justify-center sm:w-auto`}
-                >
-                  {t.cta}
-                </a>
-                <a
-                  href={phone.href}
-                  className="inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full border border-line/20 px-6 font-semibold text-ink transition hover:border-accent hover:text-accent-text-hover sm:w-auto"
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
-                  </svg>
-                  {phone.label}
-                </a>
-              </div>
-            </div>
-            <img
-              src="/hannes-portrait.jpg"
-              width={960}
-              height={960}
-              alt="Hannes Schaletzky"
-              className="h-[150px] w-[150px] shrink-0 rounded-full object-cover ring-1 ring-line/15 md:h-[260px] md:w-[260px]"
-            />
-          </div>
-
-          {/* back range, the summit with the A of the logo, a low front range
-              in the page colour that hides the summit's base */}
-          <svg
-            viewBox="0 190 1200 210"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -bottom-px h-[90px] w-full md:h-[140px]"
-          >
-            <path
-              d="M0 400 L180 260 L300 320 L460 220 L600 290 L760 200 L900 280 L1050 240 L1200 300 L1200 400Z"
-              className="fill-mountain-back"
-            />
-          </svg>
-          <svg
-            viewBox="380 130 440 270"
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-px left-1/2 h-[110px] w-auto -translate-x-1/2 md:h-[170px]"
-          >
-            <path
-              d="M380 400 L600 140 L820 400Z"
-              className="fill-mountain-front/60"
-            />
-            <path
-              d="M469.5 400 L600 160 L730.5 400 L704 400 L600 208.7 L496 400Z"
-              className="fill-peak/40"
-            />
-          </svg>
-          <svg
-            viewBox="0 190 1200 210"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -bottom-px h-[50px] w-full md:h-[77px]"
-          >
-            <path
-              d="M0 400 L240 320 L420 350 L600 300 L780 350 L960 310 L1200 370 L1200 400Z"
-              className="fill-page"
-            />
-          </svg>
-        </section>
+        <MountainHero
+          heading={t.heading}
+          intro={t.intro}
+          cta={{ label: t.cta, href: calUrl }}
+          fullScreen
+        />
 
         {/* the facts, no box: a centred row below the mountains, thin lines
             between them */}
@@ -537,102 +367,17 @@ export default function Index() {
         </Section>
 
         {/* one project in depth, like the first page of the CV */}
-        <section className="bg-band">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <Label>{ref.eyebrow}</Label>
-            <h2 className="mt-3 text-balance text-3xl font-bold leading-tight text-heading sm:text-4xl sm:leading-10">
-              {ref.heading}
-            </h2>
-            <p className="mt-3 text-lg text-ink-muted">{ref.sub}</p>
-
-            {/* wide diagram on larger screens, a short vertical one on phones */}
-            <div className="mt-9 hidden overflow-x-auto rounded-3xl border border-line/10 bg-surface p-6 md:block">
-              <DiagramSvg diagram={diagrams.platform} lang={lang} />
-            </div>
-            <div className="mt-8 rounded-[20px] border border-line/10 bg-surface p-4 md:hidden">
-              <FlowBox lines={ref.flow.xurrent} />
-              <FlowArrow label={ref.flow.starts} />
-              <FlowFrame label={ref.flow.platformFrame}>
-                <FlowBox lines={ref.flow.integration} highlight />
-              </FlowFrame>
-              <FlowArrow />
-              <div className="grid grid-cols-2 gap-2">
-                <FlowFrame label={ref.flow.cloudFrame}>
-                  <FlowBox lines={ref.flow.cloud} />
-                </FlowFrame>
-                <FlowFrame label={ref.flow.netFrame}>
-                  <FlowBox lines={ref.flow.net} highlight />
-                </FlowFrame>
-              </div>
-              <p className="mt-3 text-center text-[13px] text-ink-muted">
-                {ref.flow.back}
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
-              <div>
-                <Label>{ref.before}</Label>
-                <p className="mt-3 leading-relaxed">{ref.beforeText}</p>
-              </div>
-              <div>
-                <Label>{ref.did}</Label>
-                <ul className="mt-3 space-y-2.5">
-                  {ref.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 leading-relaxed">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                      />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <Label>{ref.after}</Label>
-                <p className="mt-3 leading-relaxed text-ink-bright">
-                  {ref.afterText}
-                </p>
-              </div>
-            </div>
-
-            <figure className="mt-14 rounded-[20px] border border-line/10 bg-surface px-6 py-7 sm:px-8">
-              <blockquote className="border-l-[3px] border-accent pl-6 text-lg leading-relaxed text-ink-bright sm:text-xl sm:leading-relaxed">
-                {lang === "de" ? "„" : "“"}
-                {quote.quote[lang]}
-                {lang === "de" ? "“" : "”"}
-              </blockquote>
-              <figcaption className="mt-5 flex items-center gap-4 pl-7">
-                {quote.logo && (
-                  <img
-                    src={quote.logo.src}
-                    width={quote.logo.width}
-                    height={quote.logo.height}
-                    loading="lazy"
-                    alt=""
-                    className="h-10 w-auto rounded-lg"
-                  />
-                )}
-                <a
-                  href={quote.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block"
-                >
-                  <span className="font-semibold text-heading transition-colors group-hover:text-accent-text-hover">
-                    {quote.name}{" "}
-                    <span aria-hidden="true" className="text-accent-text">
-                      ↗
-                    </span>
-                  </span>
-                  <span className="block text-sm text-ink-muted">
-                    {quote.role[lang]}
-                  </span>
-                </a>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+        <ReferenceProject
+          eyebrow={ref.eyebrow}
+          heading={ref.heading}
+          sub={ref.sub}
+          diagram={<PlatformDiagram />}
+          labels={{ before: ref.before, did: ref.did, after: ref.after }}
+          before={ref.beforeText}
+          bullets={ref.bullets}
+          after={ref.afterText}
+          quoteName="Tien Hào Vu"
+        />
 
         {/* the other projects: cards like the ones below, on the page colour */}
         <section>

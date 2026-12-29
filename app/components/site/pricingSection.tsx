@@ -1,4 +1,5 @@
 import { useContactLinks } from "~/components/site/contactTopic";
+import { calUrl } from "~/components/site/siteNav";
 import SectionHeading from "~/components/site/sectionHeading";
 import { localize, useLang } from "~/i18n";
 import ArrowLink from "~/components/site/arrowLink";
@@ -23,9 +24,15 @@ function Cta({ cta }: { cta: Package["cta"] }) {
   const local = cta.href.startsWith("/en")
     ? cta.href
     : localize(cta.href, lang);
-  // the way to /contact carries the offer of this page as topic
+  // the way to /contact or to the booking page carries the offer of this
+  // page as topic
   const links = useContactLinks();
-  const href = local === localize("/kontakt", lang) ? links.contact : local;
+  const href =
+    cta.href === calUrl
+      ? links.cal
+      : local === localize("/kontakt", lang)
+        ? links.contact
+        : local;
   return (
     <a
       href={href}
@@ -96,6 +103,7 @@ export default function PricingSection({
   notes,
   more,
   featuresLabel,
+  className = "",
 }: {
   eyebrow: string;
   heading: string;
@@ -105,11 +113,12 @@ export default function PricingSection({
   // a link below the card, e.g. back to all services of the area
   more?: { label: string; href: string };
   featuresLabel: string;
+  className?: string;
 }) {
   const single = packages.length === 1;
   const three = packages.length === 3;
   return (
-    <section id="preis" className="scroll-mt-20">
+    <section id="preis" className={`scroll-mt-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading eyebrow={eyebrow}>{heading}</SectionHeading>
         {single ? (
