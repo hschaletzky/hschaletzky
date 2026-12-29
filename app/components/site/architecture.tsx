@@ -1162,7 +1162,7 @@ const colors = {
   muted: "#9fb0c6",
 };
 
-function DiagramSvg({ diagram, lang }: { diagram: Diagram; lang: Lang }) {
+export function DiagramSvg({ diagram, lang }: { diagram: Diagram; lang: Lang }) {
   // own marker id per diagram: a marker inside a closed dialog does not render
   const arrow = useId();
   return (

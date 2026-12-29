@@ -295,7 +295,23 @@ export default function Systemintegration() {
       </Section>
 
       {/* proof: the platform this is all based on */}
-      <ProjectsSection ids={["platform", "bridge"]} className="bg-band" />
+      <ProjectsSection
+        ids={["platform", "bridge"]}
+        className="bg-band"
+        // the practice example behind the platform card
+        links={(id) =>
+          id === "platform" ? (
+            <a
+              href={localize("/cloud/praxis/geraetebestand", lang)}
+              className="rounded-full border border-accent/40 px-3 py-1 text-sm font-semibold text-accent-text hover:-translate-y-0.5 hover:border-accent hover:text-accent-text-hover"
+            >
+              {lang === "de"
+                ? "Praxisbeispiel: Gerätebestand →"
+                : "Case study: device inventory →"}
+            </a>
+          ) : null
+        }
+      />
       <Testimonials only="Tien Hào Vu" />
 
       {/* process */}

@@ -10,20 +10,21 @@ import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 
 export const loader = langLoader;
 
-// offer page for an architecture review, linked from the cloud services list
+// offer page for the system check, the paid way in; linked from the start
+// page and the cloud services list
 const text = {
   de: {
-    title: "Architektur-Review für Cloud & Code | Hannes Schaletzky",
+    title: "System-Check für Cloud & Integrationen | Hannes Schaletzky",
     description:
       "Ich prüfe Ihr System, Ihre Infrastruktur oder Ihre Pläne vor einem Umbau oder einer Migration. Mit Bericht und Besprechung, zum Festpreis.",
     hero: {
-      title: "Architektur-Review,",
+      title: "System-Check,",
       highlight: "klarer Blick von außen.",
       cta: "Erstgespräch vereinbaren",
       text: "Ich schaue mir Ihr System, Ihre Infrastruktur oder Ihre Pläne an und zeige Ihnen, wo Sie stehen und was die sinnvollen nächsten Schritte sind.",
     },
     whenEyebrow: "Wann es sich lohnt",
-    whenHeading: "Gute Anlässe für ein Review.",
+    whenHeading: "Gute Anlässe für einen System-Check.",
     when: [
       {
         title: "Vor einem Umbau",
@@ -101,17 +102,20 @@ const text = {
       },
     ],
     pricingEyebrow: "Preis",
-    pricingHeading: "Fester Preis nach dem kostenlosen Erstgespräch.",
+    pricingHeading: "Ein klarer Einstieg zum festen Preis.",
     featuresLabel: "Enthalten",
     packages: [
       {
-        name: "Architektur-Review",
+        name: "System-Check",
         description:
-          "Im Erstgespräch legen wir fest, was ich mir anschaue. Danach bekommen Sie einen festen Preis, bevor es losgeht.",
+          "Im Grundpreis: eine Integration oder ein AWS-Konto. Größere Systeme bekommen vorher einen festen Preis.",
+        price: "ab 1.600 €",
+        priceNote: "zzgl. MwSt., je nach Größe des Systems",
         features: [
           "Gemeinsam festgelegte Schwerpunkte",
           "Schriftlicher Bericht mit Empfehlungen",
-          "Besprechung der Ergebnisse",
+          "Gespräch von 60 Minuten zum Ergebnis",
+          "Wird daraus ein Projekt, rechne ich den Betrag an",
           "Vertraulich, auf Wunsch mit NDA",
         ],
         cta: { label: "Erstgespräch vereinbaren", href: "/contact" },
@@ -142,17 +146,17 @@ const text = {
     more: "Alle Leistungen im Überblick",
   },
   en: {
-    title: "Architecture review for cloud & code | Hannes Schaletzky",
+    title: "System check for cloud & integrations | Hannes Schaletzky",
     description:
       "I review your system, infrastructure or plans before a rebuild or a migration. With a report and a call, at a fixed price.",
     hero: {
-      title: "Architecture review,",
+      title: "System check,",
       highlight: "a clear view from outside.",
       cta: "Book an intro call",
       text: "I look at your system, your infrastructure or your plans and show you where you stand and what sensible next steps are.",
     },
     whenEyebrow: "When it pays off",
-    whenHeading: "Good reasons for a review.",
+    whenHeading: "Good reasons for a system check.",
     when: [
       {
         title: "Before a rebuild",
@@ -230,17 +234,20 @@ const text = {
       },
     ],
     pricingEyebrow: "Price",
-    pricingHeading: "A fixed price after the free intro call.",
+    pricingHeading: "A clear start at a fixed price.",
     featuresLabel: "Included",
     packages: [
       {
-        name: "Architecture review",
+        name: "System check",
         description:
-          "In the intro call we agree on what I look at. After that you get a fixed price before anything starts.",
+          "The base price covers one integration or one AWS account. Larger systems get a fixed price up front.",
+        price: "from €1,600",
+        priceNote: "plus VAT, depending on the size of the system",
         features: [
           "Jointly agreed focus areas",
           "Written report with recommendations",
-          "Debrief of the results",
+          "60-minute call about the results",
+          "If it turns into a project, I credit the amount",
           "Confidential, with an NDA if you like",
         ],
         cta: { label: "Book an intro call", href: "/contact" },
@@ -278,21 +285,21 @@ export const meta: MetaFunction = ({ params }) => {
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/cloud/architektur-review",
-      image: "cloud-architektur-review",
+      path: "/cloud/system-check",
+      image: "cloud-system-check",
       lang,
     }),
     serviceJsonLd({
-      name: lang === "de" ? "Architektur-Review" : "Architecture review",
+      name: lang === "de" ? "System-Check" : "System check",
       description: text[lang].description,
-      path: "/cloud/architektur-review",
+      path: "/cloud/system-check",
       lang,
       faqs: text[lang].faqs,
     }),
   ];
 };
 
-export default function ArchitekturReview() {
+export default function SystemCheck() {
   const lang = useLang();
   const t = text[lang];
 

@@ -121,7 +121,7 @@ export const businessJsonLd = (lang: Lang) => ({
       "@type": "OfferCatalog",
       name: lang === "de" ? "Leistungen" : "Services",
       itemListElement: [
-        offer(lang === "de" ? "Architektur-Review" : "Architecture review"),
+        offer(lang === "de" ? "System-Check" : "System check"),
         offer(lang === "de" ? "Systemintegration" : "System integration"),
         offer(lang === "de" ? "Migration nach AWS" : "Migration to AWS"),
         offer(

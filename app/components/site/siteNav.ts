@@ -29,8 +29,8 @@ export function getSiteMap(lang: Lang): { title: string; links: SiteLink[] }[] {
           href: localize("/cloud", lang),
         },
         {
-          label: de ? "Architektur-Review" : "Architecture review",
-          href: localize("/cloud/architektur-review", lang),
+          label: de ? "System-Check" : "System check",
+          href: localize("/cloud/system-check", lang),
         },
         {
           label: de ? "Systemintegration" : "System integration",

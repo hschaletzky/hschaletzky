@@ -44,9 +44,9 @@ const text = {
         title: "Consulting",
         items: [
           {
-            title: "Architektur-Review",
+            title: "System-Check",
             text: "Ich schaue mir Ihr System, Ihre Infrastruktur oder Ihre Pläne an und zeige Ihnen, wo Sie stehen und was die sinnvollen nächsten Schritte sind.",
-            href: "/cloud/architektur-review",
+            href: "/cloud/system-check",
           },
           {
             title: "Beratung auf Abruf",
@@ -157,9 +157,9 @@ const text = {
         title: "Consulting",
         items: [
           {
-            title: "Architecture review",
+            title: "System check",
             text: "I look at your system, your infrastructure or your plans and show you where you stand and which next steps make sense.",
-            href: "/cloud/architektur-review",
+            href: "/cloud/system-check",
           },
           {
             title: "Consulting on call",
