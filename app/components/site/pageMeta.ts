@@ -4,7 +4,7 @@ import { mail, phone } from "~/components/site/siteNav";
 
 // title, description, link preview (Open Graph), canonical URL and the links
 // between the German and English version of a page
-// path is the German address ("/cloud"), the English one is derived from it
+// path is the German address ("/leistungen"), the English one is derived from it
 // image: own preview under /og/<image>-<lang>.png (2x, centred for square crops)
 export function pageMeta({
   title,
@@ -199,10 +199,10 @@ export function serviceJsonLd({
   const crumbs = [
     { name: de ? "Start" : "Home", url: siteUrl + localize("/", lang) },
     {
-      name: de ? "Cloud & Integrationen" : "Cloud & Integrations",
-      url: siteUrl + localize("/cloud", lang),
+      name: de ? "Leistungen" : "Services",
+      url: siteUrl + localize("/leistungen", lang),
     },
-    ...(path === "/cloud" ? [] : [{ name, url }]),
+    ...(path === "/leistungen" ? [] : [{ name, url }]),
   ];
   return {
     "script:ld+json": {

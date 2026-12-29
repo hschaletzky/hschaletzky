@@ -4,15 +4,13 @@ import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
 import { pageMeta } from "~/components/site/pageMeta";
 import { primaryButton } from "~/components/site/buttons";
-import { langFromParams, langLoader, localize, useLang } from "~/i18n";
+import { langFromPath, localize, useLang } from "~/i18n";
 
 // a practice example (case study) from the blu platform: three device
 // systems merged into one inventory in Xurrent. Facts from hschaletzky-career
 // (golden-record story, confirmed by Hannes 29.11.2026) and the integration's
 // code (inventory number match, unique serial numbers, checked 30.11.2026);
 // the end customer stays anonymous, internal names stay out
-
-export const loader = langLoader;
 
 const text = {
   de: {
@@ -189,12 +187,12 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return pageMeta({
     title: text[lang].title,
     description: text[lang].description,
-    path: "/cloud/praxis/geraetebestand",
+    path: "/leistungen/praxis/geraetebestand",
     lang,
   });
 };
@@ -212,7 +210,7 @@ export default function CaseStudyDevices() {
       <main>
         <article className="mx-auto max-w-3xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
           <a
-            href={localize("/cloud/systemintegration", lang)}
+            href={localize("/leistungen/systemintegration", lang)}
             className="group inline-flex items-center gap-2 font-semibold text-accent-text hover:text-accent-text-hover"
           >
             <span
@@ -488,7 +486,7 @@ export default function CaseStudyDevices() {
                 {t.cta}
               </a>
               <a
-                href={localize("/cloud/systemintegration", lang)}
+                href={localize("/leistungen/systemintegration", lang)}
                 className="group font-semibold text-accent-text hover:text-accent-text-hover"
               >
                 {t.more}{" "}

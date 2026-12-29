@@ -1,7 +1,9 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { useLocation } from "react-router";
+import { englishPaths } from "./englishPaths";
 
-// German lives at /, English under /en – same page addresses in both languages
+// German lives at /, English under /en – the same addresses, except the pages
+// listed in englishPaths, which have English ones
 export type Lang = "de" | "en";
 
 export function langFromPath(pathname: string): Lang {
@@ -16,16 +18,21 @@ export function langFromParams(params: { lang?: string }): Lang {
   return params.lang === "en" ? "en" : "de";
 }
 
-// "/cloud" -> "/en/cloud" for English, unchanged for German
+// "/leistungen" -> "/en/services", "/about" -> "/en/about" for English,
+// unchanged for German; a #anchor or ?query stays as it is
 export function localize(path: string, lang: Lang) {
   if (lang === "de" || !path.startsWith("/")) return path;
-  return path === "/" ? "/en" : `/en${path}`;
+  const [, page, rest] = path.match(/^([^?#]*)(.*)$/)!;
+  if (page === "/") return "/en" + rest;
+  return `/en${englishPaths[page] ?? page}${rest}`;
 }
 
 // the same page in the other language
 export function switchLang(pathname: string) {
   if (langFromPath(pathname) === "en") {
-    return pathname.replace(/^\/en/, "") || "/";
+    const page = pathname.replace(/^\/en/, "") || "/";
+    const german = Object.entries(englishPaths).find(([, en]) => en === page);
+    return german ? german[0] : page;
   }
   return localize(pathname, "en");
 }

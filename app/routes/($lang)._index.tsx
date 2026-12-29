@@ -8,13 +8,15 @@ import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
 import { businessJsonLd, pageMeta } from "~/components/site/pageMeta";
 import Section from "~/components/site/section";
+import WaysOfWorking from "~/components/site/waysOfWorking";
+import { CardLink, Label, liftCard } from "~/components/site/cards";
 import { calUrl, phone } from "~/components/site/siteNav";
 import { testimonials } from "~/components/site/testimonials";
 import { langFromParams, langLoader, localize, useLang } from "~/i18n";
 
 // index: the pain in the hero, facts below the mountains, the situations
 // clients recognise, one reference project in depth (before – what I did –
-// after, with numbers), two more as teasers, how we work together, contact
+// after, with numbers), three more as teasers, how we work together, contact
 
 export const loader = langLoader;
 
@@ -55,35 +57,35 @@ const text = {
         {
           label: "Systemintegration",
           quote: "Neue Geräte tragen wir von Hand ins Ticketsystem ein.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "On- und Offboarding",
           quote:
             "Beim Austritt vergisst jedes Mal jemand, ein Konto zu sperren.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "Fristen",
           quote: "Schon wieder ist eine Kündigungsfrist durchgerutscht.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "Migration nach AWS",
           quote:
             "Unsere App läuft auf Vercel. Für sensible Daten wollen wir eine eigene Umgebung.",
-          href: "/cloud/aws-migration",
+          href: "/leistungen/aws-migration",
         },
         {
           label: "Übernahme",
           quote:
             "Die Integration hat ein Ex-Kollege gebaut. Keiner traut sich ran.",
-          href: "/cloud/betrieb",
+          href: "/leistungen/betrieb",
         },
         {
           label: "System-Check",
           quote: "Wir wissen nicht, ob unser System das Wachstum mitmacht.",
-          href: "/cloud/system-check",
+          href: "/leistungen/system-check",
         },
       ],
       all: "Alle Leistungen ansehen",
@@ -140,7 +142,7 @@ const text = {
             </>
           ),
           link: "Zur Migration nach AWS",
-          href: "/cloud/aws-migration",
+          href: "/leistungen/aws-migration",
         },
         {
           client: "blu Systems · Stadtverwaltung",
@@ -153,40 +155,23 @@ const text = {
             </>
           ),
           link: "Ganzes Praxisbeispiel lesen",
-          href: "/cloud/praxis/geraetebestand",
-        },
-      ],
-    },
-    work: {
-      eyebrow: "Zusammenarbeit",
-      heading: "So arbeiten wir zusammen.",
-      start: "Einstieg",
-      check: "System-Check",
-      checkText:
-        "Ich schaue mir Ihr System an und Sie bekommen einen kurzen Bericht: wo Risiken liegen, was Geld kostet, was als Nächstes sinnvoll ist. Zum Weitergeben an Ihre Geschäftsführung.",
-      checkScope:
-        "Im Grundpreis enthalten: eine Integration oder ein AWS-Konto, ein schriftlicher Bericht und ein Gespräch von 60 Minuten zum Ergebnis. Größere Systeme bekommen vorher einen festen Preis. Wird daraus ein Projekt, rechne ich den Betrag an.",
-      price: "ab 1.600 €",
-      priceNote: "zzgl. MwSt., je nach Größe des Systems",
-      details: "Mehr Details",
-      others: [
-        {
-          title: "Projekt",
-          text: "Für klar umrissene Vorhaben wie eine Integration oder eine Migration. Nach dem Erstgespräch steht der Preis fest.",
-          price: "Festpreis",
-          // no page of its own: every project starts with the intro call
-          href: calUrl,
-          link: "Projekt besprechen",
+          href: "/leistungen/praxis/geraetebestand",
         },
         {
-          title: "Betreuen",
-          text: "Ich behalte Ihr System im Blick, kümmere mich bei Störungen und auf Wunsch auch nachts und am Wochenende.",
-          price: "Pauschale pro Monat",
-          href: "/cloud/betrieb",
-          link: "Mehr zu Betrieb & Rufbereitschaft",
+          client: "DigitalService des Bundes",
+          title: "BundesIdent: Backend für digitale Identitäten",
+          text: (
+            <>
+              Im Backend-Team habe ich die Anbindung an die eID-Infrastruktur
+              mitgebaut, mit Rufbereitschaft im Betrieb. Im Pilot liefen über{" "}
+              <B>30.000</B> Identifizierungen, unter anderem in der
+              Grundsteuererklärung.
+            </>
+          ),
+          link: "Code auf GitHub ansehen",
+          href: "https://github.com/digitalservicebund/useid-backend-service",
         },
       ],
-      all: "Alle Leistungen ansehen",
     },
   },
   en: {
@@ -220,36 +205,36 @@ const text = {
         {
           label: "System integration",
           quote: "We enter new devices into the ticketing system by hand.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "On- and offboarding",
           quote:
             "When someone leaves, somebody always forgets to lock an account.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "Deadlines",
           quote: "Another notice period has slipped through.",
-          href: "/cloud/systemintegration",
+          href: "/leistungen/systemintegration",
         },
         {
           label: "Migration to AWS",
           quote:
             "Our app runs on Vercel. For sensitive data we want our own environment.",
-          href: "/cloud/aws-migration",
+          href: "/leistungen/aws-migration",
         },
         {
           label: "Takeover",
           quote:
             "A former colleague built the integration. Nobody dares to touch it.",
-          href: "/cloud/betrieb",
+          href: "/leistungen/betrieb",
         },
         {
           label: "System check",
           quote:
             "We don't know whether our system can keep up with our growth.",
-          href: "/cloud/system-check",
+          href: "/leistungen/system-check",
         },
       ],
       all: "See all services",
@@ -305,10 +290,10 @@ const text = {
             </>
           ),
           link: "To the AWS migration",
-          href: "/cloud/aws-migration",
+          href: "/leistungen/aws-migration",
         },
         {
-          client: "blu Systems · city administration",
+          client: "blu Systems · municipality",
           title: "One device inventory instead of three lists",
           text: (
             <>
@@ -318,39 +303,23 @@ const text = {
             </>
           ),
           link: "Read the full case study",
-          href: "/cloud/praxis/geraetebestand",
-        },
-      ],
-    },
-    work: {
-      eyebrow: "Working together",
-      heading: "How we work together.",
-      start: "Getting started",
-      check: "System check",
-      checkText:
-        "I look at your system and you get a short report: where the risks are, what costs money, what makes sense next. Ready to pass on to your management.",
-      checkScope:
-        "Included in the base price: one integration or one AWS account, a written report and a 60-minute call about the results. Larger systems get a fixed price up front. If it turns into a project, I credit the amount.",
-      price: "from €1,600",
-      priceNote: "plus VAT, depending on the size of the system",
-      details: "More details",
-      others: [
-        {
-          title: "Project",
-          text: "For clearly defined work such as an integration or a migration. The price is fixed after the intro call.",
-          price: "Fixed price",
-          href: calUrl,
-          link: "Talk about your project",
+          href: "/leistungen/praxis/geraetebestand",
         },
         {
-          title: "Ongoing support",
-          text: "I keep an eye on your system, step in when something breaks, and on request at night and on weekends too.",
-          price: "Monthly flat fee",
-          href: "/cloud/betrieb",
-          link: "More on operations & on-call",
+          client: "German federal DigitalService",
+          title: "BundesIdent: backend for digital identities",
+          text: (
+            <>
+              In the backend team I helped build the connection to the eID
+              infrastructure, with on-call duty in production. The pilot saw
+              more than <B>30,000</B> identifications, among them in the
+              property tax return.
+            </>
+          ),
+          link: "See the code on GitHub",
+          href: "https://github.com/digitalservicebund/useid-backend-service",
         },
       ],
-      all: "See all services",
     },
   },
 };
@@ -367,47 +336,6 @@ export const meta: MetaFunction = ({ params }) => {
     businessJsonLd(lang),
   ];
 };
-
-// a card that is one big link: it lifts a little on hover, like the offer
-// cards; the link's ::after covers the card, so screen readers still announce
-// just the one link
-const liftCard =
-  "group relative flex flex-col rounded-3xl border border-line/10 p-7 transition hover:-translate-y-0.5 hover:border-accent/50 has-[a:focus-visible]:border-accent sm:p-8";
-
-function CardLink({
-  href,
-  title,
-  children,
-}: {
-  href: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      className="mt-6 inline-block font-semibold text-accent-text after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus:outline-hidden group-hover:text-accent-text-hover"
-    >
-      {children}
-      <span className="sr-only">: {title}</span>{" "}
-      <span
-        aria-hidden="true"
-        className="inline-block transition-transform group-hover:translate-x-1"
-      >
-        →
-      </span>
-    </a>
-  );
-}
-
-// the small uppercase label above a block, e.g. "Vorher"
-function Label({ children }: { children: ReactNode }) {
-  return (
-    <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-text">
-      {children}
-    </p>
-  );
-}
 
 // a box of the phone version of the architecture
 function FlowBox({
@@ -603,7 +531,7 @@ export default function Index() {
               </li>
             ))}
           </ul>
-          <ArrowLink href={localize("/cloud", lang)}>
+          <ArrowLink href={localize("/leistungen", lang)}>
             {t.situations.all}
           </ArrowLink>
         </Section>
@@ -710,7 +638,7 @@ export default function Index() {
         <section>
           <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
             <Label>{t.more.eyebrow}</Label>
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {t.more.items.map((item) => (
                 <article key={item.title} className={`${liftCard} bg-surface`}>
                   <p className="text-sm font-semibold uppercase tracking-[0.15em] text-ink-muted">
@@ -720,7 +648,11 @@ export default function Index() {
                     {item.title}
                   </h3>
                   <p className="mt-4 flex-1 leading-relaxed">{item.text}</p>
-                  <CardLink href={localize(item.href, lang)} title={item.title}>
+                  <CardLink
+                    href={localize(item.href, lang)}
+                    title={item.title}
+                    external={item.href.startsWith("http")}
+                  >
                     {item.link}
                   </CardLink>
                 </article>
@@ -729,55 +661,7 @@ export default function Index() {
           </div>
         </section>
 
-        <Section eyebrow={t.work.eyebrow} heading={t.work.heading}>
-          <div className={`${liftCard} border-accent/40 bg-surface sm:p-9`}>
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:gap-12">
-              <div>
-                <Label>{t.work.start}</Label>
-                <h3 className="mt-3 text-2xl font-bold text-heading transition-colors group-hover:text-accent-text-hover">
-                  {t.work.check}
-                </h3>
-                <p className="mt-3 max-w-2xl leading-relaxed">
-                  {t.work.checkText}
-                </p>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">
-                  {t.work.checkScope}
-                </p>
-              </div>
-              <div className="md:text-right">
-                <p className="text-3xl font-bold text-heading">
-                  {t.work.price}
-                </p>
-                <p className="mt-1 text-sm text-ink-muted">
-                  {t.work.priceNote}
-                </p>
-                <CardLink
-                  href={localize("/cloud/system-check", lang)}
-                  title={t.work.check}
-                >
-                  {t.work.details}
-                </CardLink>
-              </div>
-            </div>
-          </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {t.work.others.map((item) => (
-              <div key={item.title} className={`${liftCard} bg-surface`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-xl font-bold text-heading transition-colors group-hover:text-accent-text-hover">
-                    {item.title}
-                  </h3>
-                  <p className="font-semibold text-accent-text">{item.price}</p>
-                </div>
-                <p className="mt-3 flex-1 leading-relaxed">{item.text}</p>
-                <CardLink href={localize(item.href, lang)} title={item.title}>
-                  {item.link}
-                </CardLink>
-              </div>
-            ))}
-          </div>
-          <ArrowLink href={localize("/cloud", lang)}>{t.work.all}</ArrowLink>
-        </Section>
+        <WaysOfWorking showAll />
 
         <ContactBox />
       </main>

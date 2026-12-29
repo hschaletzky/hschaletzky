@@ -6,9 +6,7 @@ import FeatureStrokes from "~/components/site/featureStrokes";
 import FeatureTable from "~/components/site/featureTable";
 import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
-import { langFromParams, langLoader, localize, useLang } from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, localize, useLang } from "~/i18n";
 
 // offer page for the system check, the paid way in; linked from the start
 // page and the cloud services list
@@ -279,20 +277,20 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return [
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/cloud/system-check",
-      image: "cloud-system-check",
+      path: "/leistungen/system-check",
+      image: "leistungen-system-check",
       lang,
     }),
     serviceJsonLd({
       name: lang === "de" ? "System-Check" : "System check",
       description: text[lang].description,
-      path: "/cloud/system-check",
+      path: "/leistungen/system-check",
       lang,
       faqs: text[lang].faqs,
     }),
@@ -339,7 +337,7 @@ export default function SystemCheck() {
         featuresLabel={t.featuresLabel}
         more={{
           label: t.more,
-          href: `${localize("/cloud", lang)}#leistungen`,
+          href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
     </OfferPage>

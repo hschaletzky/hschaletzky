@@ -16,7 +16,7 @@ function topics(lang: Lang): Topic[] {
       label: link.label,
       parts: link.href.split("/").filter(Boolean),
     }))
-    .filter(({ parts }) => /^cloud$/.test(parts.at(-2) ?? ""))
+    .filter(({ parts }) => /^(leistungen|services)$/.test(parts.at(-2) ?? ""))
     .map(({ label, parts }) => ({ slug: parts.at(-1)!, label }));
 }
 

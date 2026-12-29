@@ -8,9 +8,7 @@ import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
-import { langFromParams, langLoader, localize, useLang } from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, localize, useLang } from "~/i18n";
 
 // offer page for operations and on-call, linked from the cloud services list
 const text = {
@@ -275,21 +273,21 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return [
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/cloud/betrieb",
-      image: "cloud-betrieb",
+      path: "/leistungen/betrieb",
+      image: "leistungen-betrieb",
       lang,
     }),
     serviceJsonLd({
       name:
         lang === "de" ? "Betrieb & Rufbereitschaft" : "Operations & on-call",
       description: text[lang].description,
-      path: "/cloud/betrieb",
+      path: "/leistungen/betrieb",
       lang,
       faqs: text[lang].faqs,
     }),
@@ -340,7 +338,7 @@ export default function Betrieb() {
         featuresLabel={t.featuresLabel}
         more={{
           label: t.more,
-          href: `${localize("/cloud", lang)}#leistungen`,
+          href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
     </OfferPage>

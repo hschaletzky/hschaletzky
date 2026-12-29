@@ -4,12 +4,12 @@ import { localize, type Lang } from "~/i18n";
 export function getSiteNav(lang: Lang) {
   if (lang === "de") {
     return [
-      { label: "Cloud & Integrationen", href: "/cloud" },
+      { label: "Leistungen", href: "/leistungen" },
       { label: "Über mich", href: "/about" },
     ];
   }
   return [
-    { label: "Cloud & Integrations", href: "/en/cloud" },
+    { label: "Services", href: "/en/services" },
     { label: "About", href: "/en/about" },
   ];
 }
@@ -22,27 +22,27 @@ export function getSiteMap(lang: Lang): { title: string; links: SiteLink[] }[] {
   const de = lang === "de";
   return [
     {
-      title: de ? "Cloud & Integrationen" : "Cloud & Integrations",
+      title: de ? "Leistungen" : "Services",
       links: [
         {
-          label: de ? "Übersicht" : "Overview",
-          href: localize("/cloud", lang),
+          label: de ? "Alle Leistungen" : "All services",
+          href: localize("/leistungen", lang),
         },
         {
           label: de ? "System-Check" : "System check",
-          href: localize("/cloud/system-check", lang),
+          href: localize("/leistungen/system-check", lang),
         },
         {
           label: de ? "Systemintegration" : "System integration",
-          href: localize("/cloud/systemintegration", lang),
+          href: localize("/leistungen/systemintegration", lang),
         },
         {
           label: de ? "Migration nach AWS" : "Migration to AWS",
-          href: localize("/cloud/aws-migration", lang),
+          href: localize("/leistungen/aws-migration", lang),
         },
         {
           label: de ? "Betrieb & Rufbereitschaft" : "Operations & on-call",
-          href: localize("/cloud/betrieb", lang),
+          href: localize("/leistungen/betrieb", lang),
         },
       ],
     },

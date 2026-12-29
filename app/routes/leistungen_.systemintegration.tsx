@@ -8,9 +8,7 @@ import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
-import { langFromParams, langLoader, localize, useLang } from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, localize, useLang } from "~/i18n";
 
 // offer page for system integration, linked from the cloud services list
 const text = {
@@ -250,20 +248,20 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return [
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/cloud/systemintegration",
-      image: "cloud-systemintegration",
+      path: "/leistungen/systemintegration",
+      image: "leistungen-systemintegration",
       lang,
     }),
     serviceJsonLd({
       name: lang === "de" ? "Systemintegration" : "System integration",
       description: text[lang].description,
-      path: "/cloud/systemintegration",
+      path: "/leistungen/systemintegration",
       lang,
       faqs: text[lang].faqs,
     }),
@@ -302,7 +300,7 @@ export default function Systemintegration() {
         links={(id) =>
           id === "platform" ? (
             <a
-              href={localize("/cloud/praxis/geraetebestand", lang)}
+              href={localize("/leistungen/praxis/geraetebestand", lang)}
               className="rounded-full border border-accent/40 px-3 py-1 text-sm font-semibold text-accent-text hover:-translate-y-0.5 hover:border-accent hover:text-accent-text-hover"
             >
               {lang === "de"
@@ -330,7 +328,7 @@ export default function Systemintegration() {
         featuresLabel={t.featuresLabel}
         more={{
           label: t.more,
-          href: `${localize("/cloud", lang)}#leistungen`,
+          href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
     </OfferPage>

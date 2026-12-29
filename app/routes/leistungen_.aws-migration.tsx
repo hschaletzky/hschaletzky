@@ -9,9 +9,7 @@ import { pageMeta, serviceJsonLd } from "~/components/site/pageMeta";
 import PricingSection from "~/components/site/pricingSection";
 import ProjectsSection from "~/components/site/projects";
 import Testimonials from "~/components/site/testimonials";
-import { langFromParams, langLoader, localize, useLang } from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, localize, useLang } from "~/i18n";
 
 // offer page for moving to AWS, linked from the cloud services list
 const text = {
@@ -261,20 +259,20 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return [
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/cloud/aws-migration",
-      image: "cloud-aws-migration",
+      path: "/leistungen/aws-migration",
+      image: "leistungen-aws-migration",
       lang,
     }),
     serviceJsonLd({
       name: lang === "de" ? "Migration nach AWS" : "Migration to AWS",
       description: text[lang].description,
-      path: "/cloud/aws-migration",
+      path: "/leistungen/aws-migration",
       lang,
       faqs: text[lang].faqs,
     }),
@@ -340,7 +338,7 @@ export default function AwsMigration() {
         featuresLabel={t.featuresLabel}
         more={{
           label: t.more,
-          href: `${localize("/cloud", lang)}#leistungen`,
+          href: `${localize("/leistungen", lang)}#leistungen`,
         }}
       />
     </OfferPage>

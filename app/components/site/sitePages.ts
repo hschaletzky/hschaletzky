@@ -13,5 +13,5 @@ export const sitePages = [
     .filter((link) => !link.external && link.href.startsWith("/"))
     .map((link) => link.href),
   // case studies, linked from the pages but not in the navigation
-  "/cloud/praxis/geraetebestand",
+  "/leistungen/praxis/geraetebestand",
 ];
