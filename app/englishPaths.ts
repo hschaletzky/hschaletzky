@@ -3,6 +3,9 @@
 // German addresses that have their own English one; every other page keeps its
 // address and only gets /en in front. Also used for the English routes.
 export const englishPaths: Record<string, string> = {
+  "/ueber-mich": "/about",
+  "/hobbyprojekte": "/side-projects",
+  "/kontakt": "/contact",
   "/leistungen": "/services",
   "/leistungen/system-check": "/services/system-check",
   "/leistungen/systemintegration": "/services/system-integration",

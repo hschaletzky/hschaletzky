@@ -153,7 +153,7 @@ export default function Header() {
           ))}
           <LangSwitch />
           <a
-            href={localize("/contact", lang)}
+            href={localize("/kontakt", lang)}
             className="rounded-full bg-accent px-4 py-2 font-semibold text-on-accent transition hover:bg-accent-hover"
           >
             {de ? "Kontakt" : "Contact"}

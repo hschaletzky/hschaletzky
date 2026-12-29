@@ -21,7 +21,7 @@ function topics(lang: Lang): Topic[] {
 }
 
 export function contactLinks(lang: Lang, topic?: Topic) {
-  const contact = localize("/contact", lang);
+  const contact = localize("/kontakt", lang);
   if (!topic) return { cal: calUrl, mail: `mailto:${mail}`, contact };
   const text = encodeURIComponent(
     `${lang === "de" ? "Anfrage" : "Inquiry"}: ${topic.label}`,

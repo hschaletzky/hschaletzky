@@ -4,10 +4,8 @@ import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
 import PageHero from "~/components/site/pageHero";
 import { pageMeta } from "~/components/site/pageMeta";
-import { langFromParams, langLoader, useLang } from "~/i18n";
+import { langFromPath, useLang } from "~/i18n";
 import privateProjects from "~/projects/unpaid.json";
-
-export const loader = langLoader;
 
 const text = {
   de: {
@@ -36,12 +34,12 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return pageMeta({
     title: text[lang].title,
     description: text[lang].description,
-    path: "/side-projects",
+    path: "/hobbyprojekte",
     lang,
   });
 };

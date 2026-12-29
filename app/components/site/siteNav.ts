@@ -5,7 +5,7 @@ export function getSiteNav(lang: Lang) {
   if (lang === "de") {
     return [
       { label: "Leistungen", href: "/leistungen" },
-      { label: "Über mich", href: "/about" },
+      { label: "Über mich", href: "/ueber-mich" },
     ];
   }
   return [
@@ -51,12 +51,12 @@ export function getSiteMap(lang: Lang): { title: string; links: SiteLink[] }[] {
       links: [
         {
           label: de ? "Übersicht" : "Overview",
-          href: localize("/about", lang),
+          href: localize("/ueber-mich", lang),
         },
         { label: "Stack", href: localize("/stack", lang) },
         {
           label: de ? "Hobbyprojekte" : "Side projects",
-          href: localize("/side-projects", lang),
+          href: localize("/hobbyprojekte", lang),
         },
         {
           label: "Blog",
@@ -80,7 +80,7 @@ export function getSiteMap(lang: Lang): { title: string; links: SiteLink[] }[] {
       links: [
         {
           label: de ? "Alle Kontaktwege" : "All ways to reach me",
-          href: localize("/contact", lang),
+          href: localize("/kontakt", lang),
         },
         {
           label: de ? "Erstgespräch buchen" : "Book an intro call",

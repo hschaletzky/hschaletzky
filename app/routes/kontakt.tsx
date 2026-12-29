@@ -4,9 +4,7 @@ import Header from "~/components/site/header";
 import { useContactLinks } from "~/components/site/contactTopic";
 import { calUrl, mail, phone } from "~/components/site/siteNav";
 import { pageMeta } from "~/components/site/pageMeta";
-import { langFromParams, langLoader, useLang } from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, useLang } from "~/i18n";
 
 const text = {
   de: {
@@ -65,12 +63,12 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return pageMeta({
     title: text[lang].title,
     description: text[lang].description,
-    path: "/contact",
+    path: "/kontakt",
     lang,
   });
 };

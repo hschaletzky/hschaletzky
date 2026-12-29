@@ -8,15 +8,7 @@ import PageHero from "~/components/site/pageHero";
 import SectionHeading from "~/components/site/sectionHeading";
 import Peak from "~/components/site/peak";
 import { pageMeta, personJsonLd } from "~/components/site/pageMeta";
-import {
-  langFromParams,
-  langLoader,
-  localize,
-  useLang,
-  type Lang,
-} from "~/i18n";
-
-export const loader = langLoader;
+import { langFromPath, localize, useLang, type Lang } from "~/i18n";
 
 const text = {
   de: {
@@ -71,13 +63,13 @@ const text = {
   },
 };
 
-export const meta: MetaFunction = ({ params }) => {
-  const lang = langFromParams(params);
+export const meta: MetaFunction = ({ location }) => {
+  const lang = langFromPath(location.pathname);
   return [
     ...pageMeta({
       title: text[lang].title,
       description: text[lang].description,
-      path: "/about",
+      path: "/ueber-mich",
       lang,
     }),
     personJsonLd,
@@ -308,7 +300,7 @@ function AboutIntro({ lang }: { lang: Lang }) {
       <PageHero
         title={t.hero.title}
         highlight={t.hero.highlight}
-        cta={{ label: t.hero.cta, href: localize("/contact", lang) }}
+        cta={{ label: t.hero.cta, href: localize("/kontakt", lang) }}
       >
         {t.hero.text}
       </PageHero>

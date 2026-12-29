@@ -33,7 +33,7 @@ const text = {
         title: "Auf Abruf",
         text: "Für Fragen und kleinere Aufgaben. Sie melden sich, wenn Sie mich brauchen, abgerechnet wird nach Stunden.",
         price: "Stundenbasis",
-        href: "/contact",
+        href: "/kontakt",
         link: "Kontakt aufnehmen",
       },
       {
@@ -70,7 +70,7 @@ const text = {
         title: "On demand",
         text: "For questions and smaller tasks. You get in touch when you need me, billed by the hour.",
         price: "Hourly",
-        href: "/contact",
+        href: "/kontakt",
         link: "Get in touch",
       },
       {

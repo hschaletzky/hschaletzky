@@ -234,7 +234,7 @@ export default function Cloud() {
             {t.hero.text}
           </p>
           <a
-            href={localize("/contact", lang)}
+            href={localize("/kontakt", lang)}
             className={`mt-8 inline-block ${primaryButton}`}
           >
             {t.hero.cta}

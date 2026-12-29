@@ -20,7 +20,7 @@ export default function ContactBox({
   const de = lang === "de";
   // on an offer page the mail subject and the booking note name that offer
   const links = useContactLinks();
-  const onAbout = useLocation().pathname === localize("/about", lang);
+  const onAbout = useLocation().pathname === localize("/ueber-mich", lang);
   // the box always sits right above the footer: its lower half lies on the
   // footer colour, so both belong together
   return (
@@ -55,7 +55,7 @@ export default function ContactBox({
             ) : (
               // photo and text are one link, so both share the hover
               <a
-                href={localize("/about", lang)}
+                href={localize("/ueber-mich", lang)}
                 className="group flex flex-col items-center gap-4 justify-self-center"
               >
                 <img

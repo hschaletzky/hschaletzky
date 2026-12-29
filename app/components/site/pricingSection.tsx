@@ -25,7 +25,7 @@ function Cta({ cta }: { cta: Package["cta"] }) {
     : localize(cta.href, lang);
   // the way to /contact carries the offer of this page as topic
   const links = useContactLinks();
-  const href = local === localize("/contact", lang) ? links.contact : local;
+  const href = local === localize("/kontakt", lang) ? links.contact : local;
   return (
     <a
       href={href}

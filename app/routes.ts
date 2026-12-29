@@ -6,6 +6,9 @@ import { englishPaths } from "./englishPaths";
 // English address of their own (see englishPaths) are mounted a second time
 // there, the German file names give their German address
 const germanFiles: Record<string, string> = {
+  "/ueber-mich": "routes/ueber-mich.tsx",
+  "/hobbyprojekte": "routes/hobbyprojekte.tsx",
+  "/kontakt": "routes/kontakt.tsx",
   "/leistungen": "routes/leistungen.tsx",
   "/leistungen/system-check": "routes/leistungen_.system-check.tsx",
   "/leistungen/systemintegration": "routes/leistungen_.systemintegration.tsx",

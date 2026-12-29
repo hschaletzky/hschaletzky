@@ -169,7 +169,7 @@ export default function Stack() {
         <PageHero
           title={t.title1}
           highlight={t.highlight}
-          cta={{ label: t.cta, href: localize("/contact", lang) }}
+          cta={{ label: t.cta, href: localize("/kontakt", lang) }}
         >
           {t.intro}
         </PageHero>

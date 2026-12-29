@@ -18,7 +18,7 @@ export function langFromParams(params: { lang?: string }): Lang {
   return params.lang === "en" ? "en" : "de";
 }
 
-// "/leistungen" -> "/en/services", "/about" -> "/en/about" for English,
+// "/leistungen" -> "/en/services", "/ueber-mich" -> "/en/about" for English,
 // unchanged for German; a #anchor or ?query stays as it is
 export function localize(path: string, lang: Lang) {
   if (lang === "de" || !path.startsWith("/")) return path;

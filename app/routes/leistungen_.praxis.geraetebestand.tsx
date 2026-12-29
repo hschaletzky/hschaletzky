@@ -482,7 +482,7 @@ export default function CaseStudyDevices() {
               {t.fit}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a href={localize("/contact", lang)} className={primaryButton}>
+              <a href={localize("/kontakt", lang)} className={primaryButton}>
                 {t.cta}
               </a>
               <a
