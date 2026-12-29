@@ -13,5 +13,5 @@ Sitemap: ${siteUrl}/sitemap.xml
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "public, max-age=3600",
       },
-    }
+    },
   );

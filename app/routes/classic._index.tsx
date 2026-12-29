@@ -84,16 +84,10 @@ export default function Index() {
         </a>
       </div>
       <ContactIcons />
-      <a
-        href="/impressum"
-        className="text-sm"
-      >
+      <a href="/impressum" className="text-sm">
         <div>Imprint</div>
       </a>
-      <a
-        href="/datenschutz"
-        className="text-sm"
-      >
+      <a href="/datenschutz" className="text-sm">
         <div>Data Privacy Policy</div>
       </a>
     </div>

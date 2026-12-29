@@ -116,7 +116,7 @@ export default function ProjectsPage() {
               className="py-1 px-2 mr-2"
               onClick={() =>
                 scrollIntoView(
-                  i == projects.length - 1 ? lastScreenId : `project${i + 1}`
+                  i == projects.length - 1 ? lastScreenId : `project${i + 1}`,
                 )
               }
             >

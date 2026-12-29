@@ -57,13 +57,7 @@ const groups: Group[] = [
   },
   {
     highlight: "operations",
-    items: [
-      "Grafana",
-      "Prometheus",
-      "Mezmo",
-      "logging & alerting",
-      "on-call",
-    ],
+    items: ["Grafana", "Prometheus", "Mezmo", "logging & alerting", "on-call"],
   },
   {
     prefix: "web & ",
