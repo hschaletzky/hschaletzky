@@ -83,7 +83,7 @@ const text = {
           },
           {
             label: "Lieber eine Lücke als ein Fehler",
-            text: "Rechner und Lagerdatensatz werden nur über eine exakte Inventarnummer verbunden. Eine Zuordnung über Ähnlichkeiten haben wir bewusst nicht produktiv genommen. Und taucht eine Seriennummer doppelt auf, bleibt das Feld leer und der Fall wird gemeldet. Sonst würden zwei Geräte stillschweigend zu einem.",
+            text: "Rechner und Lagerdatensatz werden nur über eine exakte Inventarnummer verbunden. Eine Zuordnung über Ähnlichkeiten haben wir bewusst nicht in den Betrieb übernommen. Und taucht eine Seriennummer doppelt auf, bleibt das Feld leer und der Fall wird gemeldet. Sonst würden zwei Geräte stillschweigend zu einem.",
           },
         ],
       },
@@ -132,7 +132,7 @@ const text = {
     ],
     diagram: {
       sources: [
-        { name: "ACMP", note: "MS SQL · leading" },
+        { name: "ACMP", note: "MS SQL · primary" },
         { name: "MobiVisor", note: "REST API" },
         { name: "Stock management", note: "PostgreSQL · replaced" },
       ],
@@ -153,7 +153,7 @@ const text = {
       {
         heading: "Why it was hard.",
         paragraphs: [
-          "None of the three systems was the leading one. And two of them sat inside the administration's network, out of direct reach from the cloud.",
+          "None of the three systems was the source of truth. And two of them sat inside the administration's network, out of direct reach from the cloud.",
         ],
       },
       {
@@ -226,8 +226,7 @@ export default function CaseStudyDevices() {
             {t.eyebrow}
           </p>
           <h1 className="mt-3 text-4xl font-light leading-tight text-heading sm:text-5xl sm:leading-[1.1]">
-            {t.h1}
-            {/* own line, balanced: no single word alone at the end */}
+            {t.h1} {/* own line, balanced: no single word alone at the end */}
             <span className="block text-balance font-semibold text-accent-text">
               {t.highlight}
             </span>

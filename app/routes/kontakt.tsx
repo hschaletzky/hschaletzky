@@ -94,7 +94,7 @@ export default function Contact() {
         <section>
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
             <h1 className="text-4xl font-light leading-tight text-heading sm:text-5xl sm:leading-[1.15]">
-              {t.title1}
+              {t.title1}{" "}
               {/* own line, balanced: no single word alone at the end */}
               <span className="block text-balance font-semibold text-accent-text">
                 {t.highlight}

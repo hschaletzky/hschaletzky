@@ -4,7 +4,8 @@ import Footer from "~/components/site/footer";
 import Header from "~/components/site/header";
 import PageHero from "~/components/site/pageHero";
 import { pageMeta } from "~/components/site/pageMeta";
-import { langFromPath, useLang } from "~/i18n";
+import { siteUrl } from "~/components/site/sitePages";
+import { langFromPath, localize, useLang } from "~/i18n";
 import privateProjects from "~/projects/unpaid.json";
 
 const text = {
@@ -284,7 +285,8 @@ export default function SideProjects() {
                         {d.sites.map((url, j) => (
                           <a
                             key={url}
-                            href={url}
+                            // own site: stay in the reader's language
+                            href={url === siteUrl ? localize("/", lang) : url}
                             target="_blank"
                             rel="noreferrer"
                             className="group text-accent-text hover:text-accent-text-hover"

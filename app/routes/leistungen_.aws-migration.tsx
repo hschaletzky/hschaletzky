@@ -207,7 +207,7 @@ const text = {
         {
           title: "Database",
           products: ["RDS PostgreSQL", "Multi-AZ", "KMS"],
-          text: "Encrypted and in two data centres. Your data moves over rehearsed, migrations run before every deploy.",
+          text: "Encrypted and in two data centres. The data move is rehearsed, migrations run before every deploy.",
         },
         {
           title: "Access",
@@ -243,7 +243,7 @@ const text = {
       before:
         "The app ran on Vercel, the database and login on Supabase. There was no test environment: changes went straight live and the developer tested a lot by hand. The planned document processing was not to become yet another separate service.",
       bullets: [
-        "Refined and built the own AWS environment from a prototype, with OpenTofu",
+        "Refined and built a dedicated AWS environment from a prototype, with OpenTofu",
         "Moved the database from Supabase to RDS",
         "Pipeline with staging ahead of production",
         "148 automated tests of my own for security, API and database",
@@ -254,7 +254,7 @@ const text = {
           label: "Platform",
           value: "1",
           valueLabel: "platform instead of two providers",
-          text: "Everything in one own AWS environment.",
+          text: "Everything in a single AWS environment of their own.",
         },
         {
           label: "Risk",

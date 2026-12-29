@@ -34,8 +34,7 @@ export default function PageHero({
           className="mx-auto mb-10 h-28 w-28 rounded-full object-cover ring-2 ring-accent/50 ring-offset-4 ring-offset-page sm:h-36 sm:w-36"
         />
         <h1 className="text-4xl font-light leading-tight text-heading sm:text-6xl sm:leading-none">
-          {title}
-          {/* own line, balanced: no single word alone at the end */}
+          {title} {/* own line, balanced: no single word alone at the end */}
           <span className="block text-balance font-semibold text-accent-text">
             {highlight}
           </span>

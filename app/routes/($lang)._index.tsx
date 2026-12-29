@@ -113,7 +113,7 @@ const text = {
       items: [
         {
           client: "tilde ventures",
-          title: "Vorsorge-Plattform in die eigene AWS-Umgebung",
+          title: "Vorsorge-Plattform in der eigenen AWS-Umgebung",
           text: (
             <>
               Die Plattform läuft komplett in AWS, mit Staging vor Produktion.
@@ -157,7 +157,7 @@ const text = {
     title: "Hannes Schaletzky | Freelance Software Engineer",
     heading: "Maintaining the same data in several places?",
     intro:
-      "I connect your systems, for example ticketing, device management and Microsoft\u00a0365. You decide where which data leads. Everything else syncs automatically, in the cloud and in your own network. At blu, I run 12\u00a0integrations for 7\u00a0customers this way today.",
+      "I connect your systems, for example ticketing, device management and Microsoft\u00a0365. You decide which system leads for which data. Everything else syncs automatically, in the cloud and in your own network. At blu, I run 12\u00a0integrations for 7\u00a0customers this way today.",
     description:
       "Software engineer from Berlin, remote or on-site in the DACH region: integrations for Xurrent, Microsoft 365 and device management, cloud on AWS, built and run.",
     cta: "Book a free intro call",
@@ -246,7 +246,7 @@ const text = {
       items: [
         {
           client: "tilde ventures",
-          title: "Health care directive platform in its own AWS environment",
+          title: "Care directive platform in its own AWS environment",
           text: (
             <>
               The platform runs entirely on AWS, with staging ahead of
@@ -271,7 +271,7 @@ const text = {
           href: "/leistungen/praxis/geraetebestand",
         },
         {
-          client: "German federal DigitalService",
+          client: "DigitalService (German Federal Government)",
           title: "BundesIdent: backend for digital identities",
           text: (
             <>

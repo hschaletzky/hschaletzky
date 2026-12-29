@@ -227,7 +227,7 @@ const text = {
         {
           title: "Updates",
           products: ["Operating system", "Dependencies"],
-          text: "Your system stays up to date, known gaps get closed.",
+          text: "Your system stays up to date, known vulnerabilities get patched.",
         },
         {
           title: "Backups",
@@ -278,7 +278,7 @@ const text = {
         {
           label: "Fixed",
           value: "90",
-          valueLabel: "seconds gate",
+          valueLabel: "second gate",
           text: "If an integration has just written to the ticket itself, it doesn't start again.",
         },
         {

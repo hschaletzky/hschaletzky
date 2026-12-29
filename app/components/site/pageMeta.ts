@@ -150,7 +150,7 @@ export const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Hannes Schaletzky",
-    url: `${siteUrl}/about`,
+    url: `${siteUrl}/ueber-mich`,
     image: `${siteUrl}/hannes-portrait.jpg`,
     jobTitle: "Freelance Software Engineer",
     address: { "@type": "PostalAddress", addressCountry: "DE" },

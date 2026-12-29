@@ -30,8 +30,7 @@ export default function SplitHero({
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-8 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
           <h1 className="text-balance text-4xl font-light leading-tight text-heading sm:text-5xl sm:leading-[1.1]">
-            {title}
-            {/* own line, balanced: no single word alone at the end */}
+            {title} {/* own line, balanced: no single word alone at the end */}
             <span className="block text-balance font-semibold text-accent-text">
               {highlight}
             </span>
