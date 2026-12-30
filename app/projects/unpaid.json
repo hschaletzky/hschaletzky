@@ -6,7 +6,7 @@
     "until": "forever",
     "employer": "myself",
     "url": "https://hschaletzky.com",
-    "repo": "https://github.com/hannesschaletzky/hschaletzky",
+    "repo": "https://github.com/hschaletzky/hschaletzky",
     "stack": ["React Router", "TypeScript", "Tailwind", "Hetzner", "OpenTofu"]
   },
   {
