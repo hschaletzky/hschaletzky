@@ -46,7 +46,7 @@
     "until": "02.2022",
     "employer": "🦠",
     "url": "https://quarantine.tzky.dev",
-    "repo": "https://github.com/hannesschaletzky/quarantine_list",
+    "repo": "https://github.com/tzky-dev/quarantine_list",
     "stack": ["Next.js", "TypeScript", "React", "Tailwind", "SQLite"]
   },
   {
@@ -56,7 +56,7 @@
     "until": "03.2022",
     "employer": "🎯",
     "url": "https://focus.tzky.dev",
-    "repo": "https://github.com/hannesschaletzky/focusgame",
+    "repo": "https://github.com/tzky-dev/focusgame",
     "stack": ["Next.js", "TypeScript", "React", "SQLite", "Docker"]
   },
   {
